@@ -1,0 +1,12 @@
+{
+  "raw_zero_deg": [
+    285.0293,
+    345.3223,
+    51.76758,
+    198.457
+  ],
+  "gearbox_ratio": 28.4,
+  "error_threshold_deg": 3.0,
+  "enabled": true,
+  "notes": "Re-enabled 2026-06-08 evening: encoder_quick_diag dogrulamasi sonrasi enc_scan AS5600 kanal 1,2,4,6 aktif, enc_snapshot OK. raw_zero kaybedildi degil (cal_zero dik pozda) -> boot-once homing aktif."
+}

@@ -1,0 +1,63 @@
+{
+  "_comment": "Windows icin guncel limitler; normal kullanimda bu profil kullanilir.",
+  "serial_port": "COM5",
+  "baudrate": 115200,
+  "tick_hz": 20.0,
+  "deadzone": 0.18,
+  "encoder_disabled_on_start": true,
+  "startup_current_mA": [1500, 1500, 1500, 1500],
+
+  "joint_max_speed_deg_s": [8.0, 6.0, 5.0, 8.0],
+  "_joint_limits_note": "CONSERVATIVE sunum limit'leri (kullanici onayladi 2026-06-08). Override KAPALI.",
+  "joint_limits_deg": [
+    [-40.0,  40.0],
+    [-30.0,  20.0],
+    [-45.0,  10.0],
+    [-30.0,  45.0]
+  ],
+  "joint_limit_override": {
+    "_comment": "Override KAPALI -> yukaridaki sinir aktif. Stall detection da korur.",
+    "enabled_on_start": false,
+    "joint_limits_deg": [
+      [-360.0, 360.0],
+      [-360.0, 360.0],
+      [-360.0, 360.0],
+      [-360.0, 360.0]
+    ]
+  },
+
+  "servo_step_deg_s": {"wrist": 60.0, "gripper": 30.0},
+  "servo_limits_deg": {
+    "wrist":   [80.0, 100.0],
+    "gripper": [75.0, 105.0]
+  },
+
+  "command_speed_deg_s": 8.0,
+  "command_accel_deg_s2": 16.0,
+  "j3_command_speed_deg_s": 6.0,
+  "j3_command_accel_deg_s2": 12.0,
+
+  "wrist_leveling": {
+    "_comment": "J2/J3 hareket ettiginde J4 otomatik telafi ile ust yone bukulur. Agirlik merkezi J3'e yakin kalir, motor zorlanmaz. Kullanici J4 stick'ini bastiysa otomatik devre disi.",
+    "enabled": true,
+    "j2_compensation": 1.0,
+    "j3_compensation": 1.0,
+    "user_override_stick_threshold": 0.10
+  },
+
+  "invert_axes": {"j1": false, "j2": true, "j3": true, "j4": false},
+
+  "mapping": {
+    "axes":    {"j1": 0, "j2": 1, "j4": 2, "j3": 3, "lt": 4, "rt": 5},
+    "buttons": {
+      "deadman_a": 0,
+      "stop_b": 1,
+      "wrist_lb": 4,
+      "wrist_rb": 5,
+      "limit_override_back": 6,
+      "home_start": 7
+    }
+  },
+
+  "print_telemetry_hz": 2.0
+}

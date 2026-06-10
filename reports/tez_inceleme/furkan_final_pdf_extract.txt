@@ -1,0 +1,1332 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SAMSUN ÜNİVERSİTESİ  
+BİLGİSAYAR VE BİLİŞİM BİLİMLERİ FAKÜLTESİ 
+ 
+ 
+ 
+YAPAY ZEKA İLE YENİ NESİL GERÇEK ZAMANLI 
+ANDROİD ZARARLI YAZILIM TESPİT SİSTEMİ 
+ 
+ 
+ 
+Furkan KESKİN 
+ 
+ 
+ 
+ 
+LİSANS TEZİ 
+ 
+Yazılım Mühendisliği 
+ Danışman: Doç. Dr. Muammer TÜRKOĞLU 
+ 
+ 
+ 
+ 
+Haziran 2026 
+
+
+ 
+ 
+BİTİRME PROJESİ ONAYI 
+ 
+Furkan KESKİN’in “Yapay Zeka ile Yeni Nesil Gerçek Zamanlı Android Zararlı 
+Yazılım Tespit Sistemi” başlıklı bitirme projesi 10/06/2026 tarihinde aşağıdaki jüri 
+tarafından değerlendirilerek Samsun Üniversitesi Bilgisayar Bilimleri ve Bilişim Fakültesi 
+Eğitim-Öğretim ve Sınav Yönetmeliği’nin ilgili maddeleri uyarınca, Yazılım Mühendisliği 
+Bölümünde Bitirme Projesi olarak kabul edilmiştir. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Jüri Üyeleri Unvanı Adı Soyadı İmza 
+Üye (Danışman) : Doç. Dr. Muammer TÜRKOĞLU ........................... 
+Üye : Prof. Dr. Zafer Cömert ...........................  
+Üye : Dr. Öğr. Üyesi Alper Talha KARADENİZ ........................... 
+ 
+ 
+ 
+ 
+Doç. Dr. Muammer TÜRKOĞLU  
+Bölüm Başkanı 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+10/06/2026 
+ 
+ 
+ETİK İLKE VE KURALLARA UYGUNLUK BEYANNAMESİ 
+ 
+ 
+Bu bitirme projesinin bana ait, özgün bir çalışma olduğunu; çalışmamın 
+hazırlık, veri toplama, analiz ve bilgilerin sunumu olmak üzere tüm aşamalarında 
+bilimsel etik ilke ve kurallara uygun davrandığımı; bu çalışma kapsamında elde 
+edilen tüm veri ve bilgiler için kaynak gösterdiğimi ve bu kaynaklara kaynakçada 
+yer verdiğimi; bu çalışmanın Samsun Üniversitesi tarafından kullanılan “bilimsel 
+intihal tespit programı’yla tarandığını ve hiçbir şekilde “intihal içermediğini” beyan 
+ederim. Herhangi bir zamanda, çalışmamla ilgili yaptığım bu beyana aykırı bir 
+durumun saptanması durumunda, ortaya çıkacak tüm ahlaki ve hukuki sonuçları 
+kabul ettiğimi bildiririm. 
+ 
+ 
+Furkan KESKİN 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+IV 
+ 
+Önsöz 
+ 
+Bu bitirme projesi, Samsun Üniversitesi Bilgisayar ve Bilişim Bilimleri Fakültesi 
+Yazılım Mühendisliği bölümünde lisans eğitimimin son yılında hazırlanmıştır. Tezin konu 
+olarak seçilmesinde, mobil güvenlik alanındaki hızlı gelişmeler ve Android zararlı 
+yazılımlarının giderek artan tehdidi belirleyici rol oynamıştır. 
+Mobil cihazların günlük yaşamın vazgeçilmez bir parçası hâline gelmesiyle birlikte, 
+bu platformları hedef alan siber tehditler de olağanüstü bir ivme kazanmıştır. Bu gerçeklik, 
+yalnızca güvenlik mühendislerini değil, yazılım geliştiricilerini ve son kullanıcıları da 
+yakından ilgilendirmektedir. Yapay zekâ yöntemlerinin bu alana uygulanması; hem tehdit 
+algılama kapasitesini artırmak hem de insan analistlerin üzerindeki yükü azaltmak 
+bakımından büyük potansiyel taşımaktadır. 
+Çalışma süresince gösterdiği rehberlik, sabır ve özverili katkılarından dolayı 
+danışmanım Doç. Dr. Muammer TÜRKOĞLU'na içtenlikle teşekkür ederim. Değerli 
+önerileri ve yönlendirmeleri olmaksızın bu çalışmanın tamamlanması mümkün olmazdı. 
+Ayrıca, çalışmanın gelişimindeki değerli katkı ve desteklerinden dolayı Dr. Öğr. Üyesi 
+Kazım KILIÇ'a teşekkürlerimi sunarım. Yoğun eğitim süreçleri boyunca teknik destek 
+sağlayan Samsun Üniversitesi Yazılım Mühendisliği Bölümü öğretim üyelerine ve 
+çalışanlarına da teşekkürlerimi iletmek isterim. 
+Lisans eğitimim boyunca her konuda yanımda olan, manevi desteklerini hiçbir zaman 
+esirgemeyen aileme sonsuz şükranlarımı sunarım. 
+Son olarak, bu çalışmanın Android mobil güvenlik alanındaki araştırma literatürüne 
+ve pratiğine mütevazı bir katkı sağlamasını temenni ederim. 
+ 
+Haziran 2026                                                                                        Furkan KESKİN 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+V 
+ 
+İÇİNDEKİLER 
+BİRİNCİ BÖLÜM ....................................................................................................... 3 
+1. Araştırma Kapsam ve Önemi ................................................................................... 3 
+1.1. Problemin Tanımı ve Önemi ............................................................................. 3 
+1.2. Projenin Amacı ve Katkıları.............................................................................. 4 
+İKİNCİ BÖLÜM .......................................................................................................... 6 
+2. Literatür Taraması .................................................................................................... 6 
+2.1. Android Güvenlik Ortamına Genel Bakış ......................................................... 6 
+2.2. Geleneksel Tespit Yöntemleri ........................................................................... 7 
+2.3. Statik Analiz Tabanlı Yaklaşımlar .................................................................... 7 
+2.4. Dinamik Analiz Tabanlı Yaklaşımlar ............................................................... 9 
+2.5. Görüntü Tabanlı Derin Öğrenme Yaklaşımları................................................. 9 
+2.6. Hibrit ve Çok Modelli Yaklaşımlar................................................................. 10 
+2.7. Literatürdeki Boşluklar ve Çalışmanın Konumlanması .................................. 11 
+ÜÇÜNCÜ BÖLÜM ................................................................................................... 12 
+3. Veri Seti ve Veri Hazırlama ................................................................................... 12 
+3.1. APK Toplama ................................................................................................. 12 
+3.2. Statik Analiz: AndroPyTool ............................................................................ 12 
+3.3. Veri Setinin Yapısı ve İstatistikleri ................................................................. 12 
+3.4. Görüntü Veri Seti Oluşturma .......................................................................... 13 
+DÖRDÜNCÜ BÖLÜM .............................................................................................. 14 
+4. Sistem Mimarisi ve Yöntemler .............................................................................. 14 
+4.1. Derin Öğrenme Mimarileri ............................................................................. 14 
+4.1.1. Vision Transformer (ViT) ........................................................................ 14 
+4.1.2. Swin Transformer..................................................................................... 14 
+4.1.3. DeiT ......................................................................................................... 14 
+
+ 
+VI 
+ 
+4.1.4. BEiT ......................................................................................................... 14 
+4.1.5. ConvNeXt ................................................................................................ 15 
+4.1.6. BERT ve Türevleri ................................................................................... 15 
+4.2. Genel Sistem Mimarisi .................................................................................... 15 
+4.3. Görüntü Tabanlı Alt Sistem ............................................................................ 16 
+4.4. Metin Tabanlı Alt Sistem ................................................................................ 16 
+4.5. Çok Modelli Füzyon Mimarisi ........................................................................ 17 
+4.6. Değerlendirme Metrikleri................................................................................ 18 
+BEŞİNCİ BÖLÜM ..................................................................................................... 20 
+5. Deneyler ve Sonuçlar ............................................................................................. 20 
+5.1. Deney Ortamı .................................................................................................. 20 
+5.2. Görüntü Modalitesi Ablasyon Çalışması ........................................................ 20 
+5.3. Metin Modalitesi Ablasyon Çalışması ............................................................ 21 
+5.4. Çok Modelli Füzyon Stratejileri Karşılaştırması ............................................ 21 
+ALTINCI BÖLÜM .................................................................................................... 23 
+6. Tartışma.................................................................................................................. 23 
+6.1. Bulguların Yorumu ......................................................................................... 23 
+6.2. Sınırlılıklar ...................................................................................................... 23 
+6.3. Gelecek Çalışmalar ......................................................................................... 24 
+SONUÇ VE ÖNERİLER ........................................................................................... 25 
+Kaynakça .................................................................................................................... 26 
+ÖZGEÇMİŞ ............................................................................................................... 29 
+ 
+ 
+ 
+ 
+
+ 
+VII 
+ 
+ÖZET 
+YAPAY ZEKA İLE YENİ NESİL GERÇEK ZAMANLI ANDROİD ZARARLI 
+YAZILIM TESPİTİ 
+ 
+Furkan KESKİN 
+ 
+Yazılım Mühendisliği Bölümü 
+ 
+Samsun Üniversitesi, Bilgisayar ve Bilişim Bilimleri Fakültesi, Haziran 2026 
+Danışman: Doç. Dr. Muammer TÜRKOĞLU 
+ 
+Bu çalışmada, Android uygulama paketlerinden (APK) elde edilen görüntü ve metin 
+temsillerinin derin öğrenme ile işlendiği çok modelli bir zararlı yazılım tespit sistemi 
+tasarlanmış ve uygulanmıştır. AndroZoo deposundan derlenen yaklaşık 20.000 APK dosyası 
+üzerinde iki farklı veri hazırlama süreci yürütülmüştür. Görüntü modalitesi için her APK 
+içindeki DEX bytecode ve AndroidManifest.xml dosyaları sırayla birleştirilerek 224×224 
+piksel boyutunda RGB görüntülere dönüştürülmüştür. Metin modalitesi için AndroPyTool 
+çerçevesiyle gerçekleştirilen statik analizden elde edilen metin dizisi (strings) özellikleri, 
+Transformer tabanlı dil modellerinin giriş formatına uygun biçimde hazırlanmıştır. 
+Görüntü dalında beş Transformer modeli karşılaştırmalı olarak değerlendirilmiştir: 
+ViT-B/16, Swin-T, DeiT-B, BEiT-B ve ConvNeXt-T. En yüksek performansı ViT-B/16 
+modeli elde etmiş; bu model test kümesinde %93,29 doğruluk, %93,06 F1 skoru ve 0,9690 
+ROC-AUC değerine ulaşmıştır. Metin dalında dört BERT-ailesi modeli denenmiştir: BERT, 
+RoBERTa, DistilBERT ve ALBERT. Bu dalda en başarılı model RoBERTa olmuş; %96,40 
+doğruluk, %96,21 F1 skoru ve 0,9933 AUC değeri elde edilmiştir. İki modalite, geç füzyon 
+(Late Fusion) ve özellik füzyonu (Feature Fusion) stratejileriyle bütünleştirilmiş; Özellik 
+Füzyonu stratejisi %97,17 doğruluk, %97,15 F1 skoru ve 0,9899 AUC ile en üstün sonucu 
+üretmiştir. 
+Elde edilen bulgular, tek modaliteli yaklaşımlara kıyasla çok modelli mimarinin 
+sınıflandırma başarımını anlamlı biçimde iyileştirdiğini ortaya koymaktadır. Özellikle 
+özellik füzyonu stratejisinin, görüntü ve metin temsillerindeki tamamlayıcı bilgiden etkin 
+biçimde yararlandığı görülmüştür. Bu çalışma, çok modelli derin öğrenme mimarilerinin 
+Android zararlı yazılım tespitine uygulanmasına yönelik özgün bir metodolojik katkı 
+sunmakta ve literatürdeki tek modalite bağımlılığı sınırlılığını doğrudan hedef almaktadır. 
+Anahtar Sözcükler: Android zararlı yazılım tespiti, Vision Transformer, BERT, çok 
+modelli öğrenme, özellik füzyonu, statik analiz 
+ 
+ 
+
+ 
+VIII 
+ 
+ABSTRACT 
+NEXT GENERATION REAL-TIME ANDROID MALWARE DETECTION USING 
+ARTIFICIAL INTELLIGENCE 
+ 
+Furkan KESKİN 
+ 
+Department of Software Engineering 
+ 
+Samsun University, Faculty of Computer and Information Sciences, June 2026 
+Supervisor: Doç. Dr. Muammer TÜRKOĞLU 
+  
+In this study, a multimodal malware detection system is designed and implemented, in which 
+image and text representations extracted from Android application packages (APK) are 
+processed via deep learning. Approximately 20,000 APK files compiled from the AndroZoo 
+repository underwent two distinct data preparation pipelines. For the image modality, DEX 
+bytecode and AndroidManifest.xml files contained in each APK were sequentially 
+concatenated and transformed into 224×224-pixel RGB images. For the text modality, string 
+features obtained from static analysis performed with the AndroPyTool framework were 
+prepared in a format compatible with Transformer-based language model inputs. 
+Five Transformer models were comparatively evaluated in the image branch: ViT-B/16, 
+Swin-T, DeiT-B, BEiT-B, and ConvNeXt-T. ViT-B/16 achieved the highest performance, 
+reaching 93.29% accuracy, an F1 score of 93.06%, and a ROC-AUC value of 0.9690 on the 
+test set. Four BERT-family models were tested in the text branch: BERT, RoBERTa, 
+DistilBERT, and ALBERT. RoBERTa emerged as the most successful model in this branch 
+with 96.40% accuracy, an F1 score of 96.21%, and an AUC of 0.9933. The two modalities 
+were integrated using late fusion and feature fusion strategies; Feature Fusion delivered the 
+best results with 97.17% accuracy, an F1 score of 97.15%, and an AUC of 0.9899. 
+The findings demonstrate that multimodal architectures significantly improve classification 
+performance compared to unimodal approaches. In particular, the feature fusion strategy 
+effectively leverages complementary information present in image and text representations. 
+This study offers an original methodological contribution toward applying multimodal deep 
+learning architectures to Android malware detection and directly addresses the single-
+modality dependency limitation prevalent in the literature. 
+ 
+Keywords: Android malware detection, Vision Transformer, BERT, multimodal learning, 
+feature fusion, static analysis 
+ 
+ 
+
+ 
+IX 
+ 
+Tablolar/Çizelgeler Listesi 
+TABLO 1. Veri Seti Dağılımı ................................................................................... 13 
+TABLO 2. Görüntü Modalitesi Ablasyon Çalışması Test Kümesi Sonuçları........... 20 
+TABLO 3. Metin Modalitesi Ablasyon Çalışması Test Kümesi Sonuçları .............. 21 
+TABLO 4. Füzyon Stratejileri Karşılaştırması (ViT-B/16 + BERT) ........................ 21 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+X 
+ 
+Şekiller Listesi 
+ŞEKİL 1. Genel Sistem Mimarisi ............................................................................. 16 
+ŞEKİL 2. Füzyon Mimarisi ....................................................................................... 18 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+XI 
+ 
+Simgeler ve Kısaltmalar Dizini 
+ 
+AGA  : Adaptive Genetic Algorithm (Uyarlamalı Genetik Algoritma) 
+API  : Application Programming Interface (Uygulama Programlama 
+Arayüzü) 
+APK  : Android Package Kit (Android Uygulama Paketi) 
+AUC  : Area Under the Curve (Eğri Altındaki Alan) 
+BERT  : Bidirectional Encoder Representations from Transformers 
+BeiT  : BERT Pre-Training of Image Transformers 
+CNN  : Convolutional Neural Network (Evrişimsel Sinir Ağı) 
+DEX  : Dalvik Executable 
+DeiT  : Data-efficient Image Transformers 
+DL  : Deep Learning (Derin Öğrenme) 
+F1  : F1 Skoru (Harmonic Mean of Precision and Recall) 
+FN  : False Negative (Yanlış Negatif) 
+FP  : False Positive (Yanlış Pozitif) 
+GRU  : Gated Recurrent Unit (Kapılı Özyinelemeli Birim) 
+GPU  : Graphics Processing Unit (Grafik İşleme Birimi) 
+LSTM  : Long Short-Term Memory (Uzun Kısa Süreli Bellek) 
+ML  : Machine Learning (Makine Öğrenmesi) 
+NLP  : Natural Language Processing (Doğal Dil İşleme) 
+PNG  : Portable Network Graphics 
+PSO  : Particle Swarm Optimization (Parçacık Sürüsü Optimizasyonu) 
+RF  : Random Forest (Rastgele Orman) 
+RGB  : Red Green Blue (Kırmızı Yeşil Mavi) 
+ROC  : Receiver Operating Characteristic (Alıcı İşletim Karakteristiği) 
+SVM  : Support Vector Machine (Destek Vektör Makinesi) 
+TF-IDF  : Term Frequency-Inverse Document Frequency 
+TN  : True Negative (Gerçek Negatif) 
+TP  : True Positive (Gerçek Pozitif) 
+ViT  : Vision Transformer 
+XAI  : Explainable Artificial Intelligence (Açıklanabilir Yapay Zeka) 
+XGBoost : Extreme Gradient Boosting 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+1 
+ 
+Giriş 
+Android işletim sistemi, 2024 yılı itibarıyla dünya genelinde akıllı telefon kullanıcılarının 
+yaklaşık %72'sine hizmet vermekte ve üç milyarı aşkın aktif kullanıcısıyla küresel ölçekte 
+en yaygın mobil platform konumunu sürdürmektedir. Bu eşi görülmemiş yaygınlık, 
+platformu siber saldırganlar için çekici bir hedef hâline getirmekte ve Android zararlı 
+yazılım tehditlerini sürekli artan bir ivmeyle büyütmektedir. Kaspersky'nin 2024 raporuna 
+göre mobil cihazlara yönelik saldırıların sayısı bir önceki yıla kıyasla yaklaşık %50 artmış; 
+yalnızca 2024'ün ilk çeyreğinde 390.000'i aşkın farklı zararlı yazılım varyantı tespit 
+edilmiştir(Sezer, Doğru, KILIÇ, vd., 2025) . 
+Bu tehdit ortamı karşısında, mevcut tespit sistemlerinin ciddi yetersizlikler sergilediği 
+görülmektedir. İmza tabanlı geleneksel yaklaşımlar, yalnızca önceden tanımlanmış zararlı 
+yazılım kalıplarını tanıyabildiğinden daha önce görülmemiş tehditlere karşı son derece 
+kırılgandır (Arp vd., 2014). Öte yandan akademik literatürdeki makine öğrenmesi tabanlı 
+çalışmaların büyük bölümü tek bir özellik kategorisi ya da tek bir model mimarisi üzerine 
+inşa edildiğinden, bu çalışmaların gerçek dünya koşullarında sergilediği genelleme 
+kapasitesi sınırlı kalmaktadır (K. Liu vd., 2020). Bunlara ek olarak, mevcut sistemlerin 
+önemli bir kısmı gerçek zamanlı kullanım senaryolarını göz ardı ederek yalnızca çevrimdışı 
+analiz ortamlarında değerlendirme yapmaktadır. 
+Bu çalışmada, söz konusu sınırlılıkların üstesinden gelmek üzere iki farklı veri modalitesini 
+bütünleştiren çok modelli bir derin öğrenme mimarisi önerilmektedir. Görüntü 
+modalitesinde, her APK dosyasının bytecode içeriği özgün bir dönüşüm adımıyla 224×224 
+piksel RGB görüntülerine çevrilerek Transformer tabanlı görsel sınıflandırma modelleriyle 
+işlenmektedir. Metin modalitesinde ise AndroPyTool çerçevesiyle yürütülen statik analizden 
+elde edilen metin dizisi (strings) verileri, BERT-ailesi dil modelleri aracılığıyla 
+değerlendirilmektedir. Her iki modaliteye özgü en başarılı modeller, geç füzyon ve özellik 
+füzyonu stratejileri kullanılarak çok modelli bir karar mekanizmasında birleştirilmektedir. 
+Çalışmanın özgün katkıları şu şekilde özetlenebilir: (1) APK bytecode içeriklerinin RGB 
+görüntüye dönüştürülmesine yönelik yeniden kullanılabilir ve modüler bir veri hazırlama 
+bileşeni geliştirilmiştir; (2) görüntü dalında beş Transformer modeli ve metin dalında dört 
+BERT-ailesi modeli, eşdeğer koşullar altında kapsamlı ablasyon deneyleriyle 
+karşılaştırılmıştır; (3) iki modaliteyi birleştiren geç füzyon ve özellik füzyonu stratejileri 
+ampirik olarak değerlendirilmiş ve özellik füzyonunun sınıflandırma başarımını anlamlı 
+
+ 
+2 
+ 
+biçimde artırdığı gösterilmiştir; (4) bu sonuçlar, mevcut literatürdeki tek modalite 
+bağımlılığı sınırlılığının çok modelli mimari tasarımla sistematik biçimde aşılabileceğini 
+kanıtlamaktadır. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+3 
+ 
+BİRİNCİ BÖLÜM 
+1. Araştırma Kapsam ve Önemi 
+1.1. Problemin Tanımı ve Önemi 
+Mobil teknolojilerin küresel ölçekte benimsenmesi, Android işletim sistemini günümüzün 
+en yaygın bilişim platformu hâline getirmiştir. Statcounter verilerine göre Android, 2024 
+itibarıyla dünya genelindeki mobil işletim sistemi pazarının yaklaşık %72'sini oluşturmakta; 
+milyarlarca kullanıcının gündelik yaşamında kritik bir altyapı rolü üstlenmektedir 
+(Hammood vd., 2023). Finansal işlemler, kimlik doğrulama, kişisel iletişim ve kurumsal veri 
+yönetimi gibi son derece hassas süreçlerin büyük ölçüde Android tabanlı uygulamalar 
+üzerinden yürütülmesi, bu platformu siber saldırganlar için birincil hedef hâline 
+getirmektedir. 
+Android ekosisteminin güvenlik açıklarına olan yatkınlığının temelinde birkaç yapısal etken 
+yatmaktadır. Açık kaynaklı ve özelleştirilebilir yapısı, üçüncü taraf uygulama mağazaları 
+üzerinden uygulama dağıtımına izin verilmesi ve Google Play Store'un içerik denetim 
+mekanizmalarını zaman zaman aşan zararlı uygulamaların varlığı, bu açıkları kalıcı kılan 
+başlıca faktörler arasındadır. Nitekim çeşitli güvenlik araştırma kuruluşlarının açıkladığı 
+verilere göre her gün binlerce yeni zararlı Android uygulaması tespit edilmekte; bu rakam 
+yıldan yıla hızla artmaktadır. Bununla birlikte, modern zararlı yazılımlar yalnızca geleneksel 
+güvenlik önlemlerini değil, ileri düzey tespit sistemlerini de hedef alan karmaşık kaçınma 
+tekniklerine başvurmaktadır (Sezer vd., 2025).(Sezer, Doğru, KILIÇ, vd., 2025) 
+Kod gizleme (obfuscation), polimorfizm, dinamik kod yükleme ve yansıma (reflection) 
+mekanizmalarının birlikte kullanılması, mevcut tespit sistemlerinin büyük bir bölümünü 
+işlevsiz kılmaktadır. Kod gizleme tekniklerinde; değişken ve yöntem adlarının anlamsız 
+karakterlere dönüştürülmesi (identifier renaming), gereksiz kod blokları eklenmesi (dead 
+code insertion), şifreli dize değişmezleri (string encryption) ve kontrol akış çeşitlendirmesi 
+(control flow obfuscation) en yaygın başvurulan yöntemler arasında yer almaktadır. 
+Polimorfik zararlı yazılımlar ise her çoğalma döngüsünde kendini farklı biçimlerde yeniden 
+üretebilmekte; dolayısıyla önceden tanımlanmış imzaların bu örnekleri tespit etme 
+olasılığını en aza indirmektedir. 
+Bu gerçeklik karşısında mobil güvenlik alanındaki araştırmacı ve mühendisler, imza tabanlı 
+geleneksel yaklaşımların ötesine geçen, öğrenme temelli ve uyarlanabilir tespit sistemlerine 
+
+ 
+4 
+ 
+olan ihtiyacı giderek daha güçlü biçimde ifade etmektedir. Özellikle gerçek zamanlı 
+uygulama analizi, yeni nesil tehditlere karşı genelleme kapasitesi ve çok boyutlu özellik 
+kullanımı, bu alandaki araştırma gündeminin merkezinde yer almaktadır . 
+Mevcut tespit sistemleri incelendiğinde üç temel yetersizlik dikkat çekmektedir. Birincisi, 
+imza tabanlı sistemlerin yalnızca önceden tanımlanmış zararlı yazılım kalıplarını 
+tanıyabilmesi; dolayısıyla daha önce görülmemiş tehditlere (zero-day saldırıları) ya da kod 
+gizleme ve polimorfizm gibi teknikler kullanan gelişmiş zararlı yazılımlara karşı son derece 
+kırılgan olmasıdır. İkincisi, akademik literatürdeki makine öğrenmesi tabanlı çalışmaların 
+büyük çoğunluğunun yalnızca tek bir özellik türüne —örneğin izinler ya da API çağrıları— 
+odaklanması ve tek model mimarisi kullanması nedeniyle zararlı yazılımların çok boyutlu 
+yapısını yeterince temsil edememesidir. Bu durum, modellerin genelleme kapasitesini 
+kısıtlamakta ve veri kümesinde yer almayan yeni tehdit türlerinde başarım düşüşüne yol 
+açmaktadır. Üçüncüsü ise mevcut sistemlerin önemli bir bölümünün yalnızca çevrimdışı 
+(offline) analiz senaryolarına odaklanması; dolayısıyla uygulama mağazaları ve mobil 
+güvenlik yazılımları gibi dinamik ortamlarda gerçek zamanlı kullanılabilirliğinin son derece 
+sınırlı kalmasıdır. 
+Bu üç temel sorun, Android zararlı yazılım tespitinde hem doğruluk hem de uygulama 
+kabiliyeti bakımından gerçek bir boşluk oluşturmaktadır. Bu boşluğu doldurmak amacıyla 
+farklı veri temsillerini bütünleşik bir yapay zekâ mimarisinde işleyebilen ve aynı zamanda 
+gerçek zamanlı çalışmaya uygun şekilde tasarlanmış yeni nesil bir tespit sistemine olan 
+ihtiyaç açıkça ortaya çıkmaktadır. 
+1.2. Projenin Amacı ve Katkıları 
+Bu çalışmada, söz konusu sınırlılıkların üstesinden gelmek üzere iki farklı veri 
+modalitesini bütünleştiren çok modelli bir derin öğrenme mimarisi önerilmektedir. Görüntü 
+modalitesinde, her APK dosyasının bytecode içeriği özgün bir dönüşüm adımıyla 224×224 
+piksel RGB görüntülerine çevrilerek Transformer tabanlı görsel sınıflandırma modelleriyle 
+işlenmektedir. Metin modalitesinde ise AndroPyTool çerçevesiyle yürütülen statik analizden 
+elde edilen metin dizisi (strings) verileri, BERT-ailesi dil modelleri aracılığıyla 
+değerlendirilmektedir. Her iki modaliteye özgü en başarılı modeller, geç füzyon ve özellik 
+füzyonu stratejileri kullanılarak çok modelli bir karar mekanizmasında birleştirilmektedir. 
+Çalışmanın özgün katkıları şu şekilde özetlenebilir: (1) APK bytecode içeriklerinin 
+RGB görüntüye dönüştürülmesine yönelik yeniden kullanılabilir ve modüler bir veri 
+
+ 
+5 
+ 
+hazırlama bileşeni geliştirilmiştir; (2) görüntü dalında beş Transformer modeli ve metin 
+dalında dört BERT-ailesi modeli, eşdeğer koşullar altında kapsamlı ablasyon deneyleriyle 
+karşılaştırılmıştır; (3) iki modaliteyi birleştiren geç füzyon ve özellik füzyonu stratejileri 
+ampirik olarak değerlendirilmiş ve özellik füzyonunun sınıflandırma başarımını anlamlı 
+biçimde artırdığı gösterilmiştir; (4) bu sonuçlar, mevcut literatürdeki tek modalite 
+bağımlılığı sınırlılığının çok modelli mimari tasarımla sistematik biçimde aşılabileceğini 
+kanıtlamaktadır. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+6 
+ 
+İKİNCİ BÖLÜM 
+2. Literatür Taraması 
+2.1. Android Güvenlik Ortamına Genel Bakış 
+Android işletim sistemi, açık kaynaklı Linux çekirdeği tabanlı yapısı ve geniş 
+ekosistemiyle günümüzün en çok kullanılan mobil platformu konumundadır. Google 
+tarafından geliştirilen ve Open Handset Alliance ortaklığıyla dağıtılan bu işletim sistemi, 
+uygulama geliştiricilere geniş bir API yüzeyi ve kullanıcılara ise işletim sistemi ayarlarını 
+özelleştirme özgürlüğü sunmaktadır. Ancak bu esneklik, beraberinde önemli güvenlik 
+risklerini de getirmektedir. 
+Android güvenlik mimarisinin temel bileşenleri şunlardır: uygulama korumalı alanı 
+(application sandbox), izin sistemi (permission system), güvenli çekirdek mekanizmaları 
+(Verified Boot, SELinux) ve Google Play Protect zararlı yazılım tarama altyapısı. Bu 
+katmanlı güvenlik mimarisine karşın, saldırganlar birden fazla açıktan aynı anda 
+yararlanarak ya da kullanıcıları sosyal mühendislik yöntemleriyle kandırarak savunma 
+mekanizmalarını devre dışı bırakabilmektedir. 
+Android zararlı yazılımlarının işlevsel kategorileri incelendiğinde zengin bir tablo 
+ortaya çıkmaktadır. Banka Truva atları (banking trojans), kurbanın finansal kimlik bilgilerini 
+çalmak amacıyla bankacılık uygulamalarını taklit etmekte ya da meşru uygulamaların 
+üzerine sahte katmanlar yerleştirmektedir. Fidye yazılımları (ransomware), cihaz içeriğini 
+şifreleyerek kilidini açmak için ödeme talep etmektedir. Reklam yazılımları (adware), 
+kullanıcının izni dışında agresif reklam göstermekte ve kişisel veri toplamaktadır. Casus 
+yazılımlar (spyware), konum bilgisi, mesajlar ve fotoğraflar gibi kişisel verilere izinsiz 
+erişim sağlamaktadır. Kripto madenciliği yapan uygulamalar (cryptominers), cihazın işlem 
+gücünü arka planda ticari kazanç sağlamak amacıyla kullanmaktadır. Bu çeşitlilik, zararlı 
+yazılım tespitinin neden zorlu bir problem olduğunu açıkça ortaya koymaktadır; zira her 
+kategori farklı davranışsal özellikler sergilemekte ve farklı tespit stratejileri gerektirmektedir 
+(Kılıç vd., 2025). 
+Android uygulamaları APK (Android Package Kit) formatında dağıtılmaktadır. Bir 
+APK dosyası, ZIP arşivi formatında sıkıştırılmış şu bileşenleri içermektedir: 
+AndroidManifest.xml (uygulama meta verileri, izin bildirimleri ve bileşen tanımları), 
+classes.dex veya çoklu .dex dosyaları (Dalvik bayt kodu), res/ dizini (grafik kaynaklar, düzen 
+
+ 
+7 
+ 
+dosyaları), assets/ dizini (ham varlıklar) ve lib/ dizini (native kütüphaneler). Bu bileşenlerin 
+her biri, farklı güvenlik analizi teknikleri için potansiyel özellik kaynakları sunmaktadır. 
+2.2. Geleneksel Tespit Yöntemleri 
+Android zararlı yazılım tespitine yönelik ilk sistematik çalışmalar; imza tabanlı 
+yaklaşımlar, kural tabanlı sistemler ve belirli izin örüntülerini inceleyen sezgisel (heuristik) 
+yöntemler etrafında şekillenmiştir. Bu yaklaşımlar, önceden tanımlanmış kötücül yazılım 
+kalıplarını veritabanlarında depolayarak gelen uygulamayı bu kayıtlarla karşılaştırma 
+prensibine dayanmaktadır. Ticari antivirüs yazılımlarının büyük çoğunluğu uzun süre bu 
+paradigmaya dayanmıştır. 
+İmza tabanlı sistemlerin temel çalışma mekanizması şöyle özetlenebilir: Zararlı 
+yazılımın kriptografik özeti (hash) ya da ayırt edici bayt dizisi (byte signature) veritabanına 
+kaydedilmekte; analiz edilecek uygulamanın özeti bu veritabanıyla karşılaştırılmakta ve 
+eşleşme durumunda zararlı olarak işaretlenmektedir. Bu yaklaşımın güçlü yönleri; yüksek 
+işlem hızı, düşük yanlış pozitif oranı ve kurumsal ortamlarda kolay dağıtım imkânıdır. 
+Ancak temel zayıflığı, yalnızca önceden kaydedilmiş imzaları tanıyabilmesidir. Bu durum, 
+iki önemli sınırlılığa yol açmaktadır: zero-day saldırılarına karşı korumasızlık ve polimorfik 
+zararlı yazılımlara karşı yetersizlik. 
+İzin tabanlı heuristik sistemler ise AndroidManifest.xml dosyasındaki izin 
+bildirimlerini analiz ederek zararlı yazılım tespiti gerçekleştirmeye çalışmaktadır. Bu 
+yaklaşım, belirli izinlerin (örneğin READ_SMS, SEND_SMS, 
+ACCESS_FINE_LOCATION ve RECEIVE_BOOT_COMPLETED kombinasyonu) zararlı 
+niyetle birlikte kullanıldığı gözleminden yola çıkmaktadır. Ancak zararlı yazılım yazarları 
+artık zararsız uygulamalarda da bulunabilecek izin kombinasyonlarını tercih ederek bu 
+sezgiselleri atlatabilmektedir. Öte yandan meşru uygulamaların da bazı durumlarda hassas 
+izinler talep etmesi nedeniyle yanlış pozitif oranı yüksek seyretmektedir. 
+2.3. Statik Analiz Tabanlı Yaklaşımlar 
+Statik analiz, bir uygulamanın kaynak kodunu veya bayt kodunu çalıştırmaksızın 
+incelemeyi ifade eder. Bu yaklaşım; yüksek hız, ölçeklenebilirlik ve sandbox ortamı 
+gerektirmeksizin analiz yapılabilmesi gibi önemli avantajlar sunmaktadır. Ancak şifrelenmiş 
+ya da çalışma anında yüklenen kodu tespit etmekte güçlük çekmesi en temel kısıtlaması 
+olarak öne çıkmaktadır. 
+
+ 
+8 
+ 
+Bu alandaki en çok atıf alan çalışmalardan biri DREBIN sistemidir. Arp ve arkadaşları 
+tarafından önerilen DREBIN, Android zararlı yazılım tespitinde statik analiz ve makine 
+öğrenmesini bir araya getiren, akıllı telefon üzerinde doğrudan çalışabilen hafif bir yöntem 
+sunmaktadır (Arp vd., 2014). DREBIN, AndroidManifest.xml dosyasından ve derlenmiş 
+DEX kodundan izinler, niyetler, API çağrıları ve ağ adresleri gibi çok sayıda özelliği 
+çıkararak bunları geniş bir vektör uzayında temsil etmektedir. 123.453 uygulama ve 5.560 
+zararlı yazılım örneği üzerinde gerçekleştirilen değerlendirmede DREBIN, düşük yanlış 
+alarm oranıyla zararlı yazılımların %94'ünü tespit etmeyi başarmış ve dönemin ilgili 
+yaklaşımlarını geride bırakmıştır. DREBIN'in başarısı, Android zararlı yazılım tespitini 
+akademik olarak olgunlaştırmış ve bu alandaki sonraki çalışmaların büyük çoğunluğu için 
+bir kıyas noktası oluşturmuştur. 
+API çağrısı dizilerine dayalı modellemede önemli bir katkı, Mariconti ve arkadaşları 
+tarafından geliştirilen MAMADROID sistemidir(Mariconti vd., 2017) . MAMADROID, 
+uygulamanın gerçekleştirdiği soyutlanmış API çağrılarının dizisinden Markov zinciri 
+biçiminde bir davranışsal model inşa ederek özellikleri bu modelden türetmektedir. Bu 
+çalışma, API çağrılarının ham listesi yerine sıralı örüntülere dayalı temsil kullanmanın 
+modelin zamana bağlı sürüklenmesine (concept drift) karşı dayanıklılığını önemli ölçüde 
+artırdığını göstermiştir. 
+Hammood, CIC-AndMal-2020 veri seti üzerinde özelliklerin gereksinimlerine göre 
+seçimini parçacık sürüsü optimizasyonu (PSO) ile gerçekleştiren ve XGBoost/Random 
+Forest sınıflandırıcılarının hiperparametrelerini uyarlanabilir genetik algoritma (AGA) ile 
+optimize eden hibrit bir makine öğrenmesi yaklaşımı sunmuştur. XGBoost sınıflandırıcısıyla 
+%99,82 doğruluk ve F skoru elde edilmiştir. Bu çalışma, otomotiv siber güvenliği 
+bağlamında Android zararlı yazılım tespitini ele alarak alanın uygulama genişliğini 
+vurgulamıştır. Hammood’un çalışmasında özellik seçiminin sınıflandırma başarımına 
+katkısı ampirik olarak ortaya konmuş; ham özellik kümesine kıyasla PSO tabanlı seçim 
+sonrası %3-5 arasında doğruluk artışı gözlemlenmiştir (Hammood vd., 2023). 
+Kılıç ve arkadaşları tarafından geliştirilen FABLDroid, hibrit analiz özelliklerinden 
+Faktör Analizi (FA) boyut indirgeme yöntemiyle gizli faktörleri ortaya çıkaran ve bunları 
+Geniş Öğrenme (Broad Learning) yöntemiyle genişleterek derin sinir ağına besleyen hafif 
+bir mimari önermektedir. Önerilen yöntemin temel avantajı, katman yığılamasına dayalı 
+klasik derin öğrenme mimarilerine alternatif olarak daha az bellek tüketimi ve daha hızlı 
+çıkarım süresi sunmasıdır. Kronodroid veri setinde gerçek cihaz verileri üzerinde %98,20, 
+
+ 
+9 
+ 
+emülatör verilerinde %97,90 ve AndroZoo veri setinde %98,40 doğruluk değerleri elde 
+edilmiştir. FABLDroid'in bu çalışmayla ilgisi, her iki sistemin de AndroZoo veri havuzunu 
+kullanması ve hibrit özellik temsilini benimsemesidir (Kılıç vd., 2025). 
+Atacak ve arkadaşları, izin bilgilerinden CNN'in özellik çıkarım gücü ile bulanık 
+mantığın karar verme kapasitesini birleştiren hibrit ANFIS mimarisini sunmuştur. Bu 
+yaklaşımda CNN, ham izin vektörlerinden anlamlı özellikler çıkarmakta; elde edilen 
+özellikler ANFIS'e iletilerek olasılıksal sınıflandırma gerçekleştirilmektedir. Drebin veri 
+setinde %92 ve CICMalDroid 2020 veri setinde %94,6 F skoru elde edilmiştir. Atacak ve 
+arkadaşlarının çalışması, düşük hesaplama maliyetli mimari tasarımın zararlı yazılım 
+tespitinde pratiğe uygulanabilirliğini göstermesi bakımından bu tez için önemli bir referans 
+oluşturmaktadır(Atacak vd., 2022) . 
+Statik analiz temelli çalışmaların genel eğilimine bakıldığında, özellik 
+kombinasyonlarının genişletilmesi ve özellik seçim yöntemlerinin iyileştirilmesinin başarım 
+artışında kritik rol oynadığı görülmektedir. Tek özellik kategorisi üzerine kurulu modellerin, 
+eğitim kümesinde bulunmayan obfuskata edilmiş zararlı yazılımlar karşısında genelleme 
+kapasitesinin düştüğü ise önemli bir açık araştırma sorusu olmaya devam etmektedir. 
+2.4. Dinamik Analiz Tabanlı Yaklaşımlar 
+Dinamik analiz, uygulamanın sandbox ortamında çalıştırılması sırasında sistem 
+çağrıları, ağ trafiği ve dosya sistemi aktivitesi gibi davranışsal özelliklerin izlenmesine 
+dayanmaktadır. Alzaylaee ve arkadaşları tarafından geliştirilen DL-Droid sistemi, gerçek 
+Android cihazları üzerinde dinamik analiz ile derin öğrenme yöntemlerini birleştiren ve 
+yüksek tespit doğruluğu bildiren öncü bir çalışma olma özelliğini korumaktadır (Alzaylaee 
+vd., 2020). Feng ve arkadaşları, dinamik analiz özelliklerini topluluk öğrenmesiyle 
+harmanlayan bir sistem önererek tek modele kıyasla daha kararlı sonuçlar elde etmiştir (Feng 
+vd., 2018). Bununla birlikte dinamik analiz; sandbox ortamının yüksek hesaplama maliyeti, 
+analiz süresinin uzunluğu ve modern zararlı yazılımların sanal ortamı tespit ederek 
+davranışlarını değiştirebildiği durumlar göz önüne alındığında gerçek zamanlı uygulamalar 
+için öncelikli bir çözüm olmaktan uzak kalmaktadır (K. Liu vd., 2020). 
+2.5. Görüntü Tabanlı Derin Öğrenme Yaklaşımları 
+Bytecode içeriklerinin piksel matrislerine dönüştürülerek görsel sınıflandırma 
+modellerine beslendiği görüntü tabanlı yaklaşımlar, son yıllarda hızla gelişen bir araştırma 
+alanı oluşturmaktadır. Bu yöntem, DEX bytecode'undaki baytları doğrudan piksel yoğunluk 
+
+ 
+10 
+ 
+değerlerine eşleyen ve yapısal bilgiyi iki boyutlu görsel örüntüler biçiminde kodlayan bir 
+dönüşüm mantığına dayanmaktadır (Sezer, Doğru, ve Kılıç, 2025; Sezer, Doğru, KILIÇ, vd., 
+2025). 
+Sezer ve arkadaşları, AndroZoo ve Drebin veri kümelerinin birleşiminden oluşan 
+dengeli bir hibrit veri setinde üç farklı transfer öğrenme modelini (ResNet50, DenseNet201 
+ve VGG16) karşılaştırarak VGG16 modelinin %97,24 doğruluk ve %99,33 AUC değeriyle 
+en yüksek performansa ulaştığını bildirmiştir. Bu çalışma, aktarım öğrenmesi modellerinin 
+zararlı yazılım tespitindeki etkinliğini açıkça ortaya koymaktadır. Sezer ve arkadaşları, 
+2023-2025 yılları arasındaki görüntü tabanlı Android zararlı yazılım tespit çalışmalarını 
+kapsamlı biçimde derleyen inceleme makalesinde, geleneksel statik özelliklerden otomatik 
+olarak öğrenilen görüntü temsillerine doğru belirgin bir paradigma geçişi yaşandığını 
+vurgulamış; grafik tabanlı modellerin %99,5'e ulaşan doğruluk oranlarıyla CNN tabanlı 
+modellerin ise %96-98 aralığında kaldığını bildirmiştir. 
+Zhu ve arkadaşları, özellikler arasındaki ilişkisel ağırlıkları dinamik olarak 
+modelleyen çok başlıklı squeeze-and-excitation artık ağı (multi-head SE-ResNet) kullanarak 
+dikkat mekanizmalarının zararlı yazılım tespitindeki etkinliğini ortaya koymuştur(Hui-juan 
+Zhu vd., 2023). Gómez ve Muñoz , CICMalDroid2020, CICMalDroid2017 ve 
+CICAndMal2017 veri kümelerinde derin öğrenme tabanlı saldırı tespiti gerçekleştirerek 
+%98,9 F1 skoru ve 0,99 yanlış pozitif oranı elde etmiştir (Gómez ve Muñoz, 2023). Manzil 
+ve Manohar Naik, yeni bir özellik vektörü tabanlı makine öğrenmesi modeliyle 
+CICMalDroid veri setinde %98,70 doğruluk bildirmiştir (Manzil ve Manohar Naik, 2023). 
+2.6. Hibrit ve Çok Modelli Yaklaşımlar 
+Statik ve dinamik analizin birbirini tamamlayan güçlerini bir arada kullanan hibrit 
+yaklaşımlar, son yıllarda artan bir ilgi görmektedir. Martín ve arkadaşları, hem statik hem 
+de dinamik özellik çıkartımı gerçekleştiren AndroPyTool çerçevesini ve bu araçla 
+oluşturulan OmniDroid veri setini sunmuştur (Martín vd., 2019). OmniDroid, 22.000 gerçek 
+zararlı yazılım ve zararsız örnekten derlenen kapsamlı bir özellik koleksiyonunu 
+barındırmakta olup araştırmacılar, topluluk sınıflandırıcıları ve oylama tabanlı karar füzyonu 
+aracılığıyla hibrit özelliklerin tek özellik türüne kıyasla daha yüksek tespit başarımı 
+sağladığını göstermiştir. 
+Arshad ve arkadaşları, statik analiz, yerel makine öğrenmesi ve uzak sunucu tabanlı 
+analizin birleştirildiği üç katmanlı hibrit bir mimari olan SAMADroid'i önererek %98,5 
+
+ 
+11 
+ 
+tespit oranı bildirmiştir (Arshad vd., 2018). Zhu ve arkadaşları, stacking topluluk çerçevesi 
+SEDMDroid ile modeller arası örüntü çeşitliliğinin sınıflandırma güvenilirliğini artırdığını 
+göstermiştir (Huijuan Zhu vd., 2021). Alhussen, titiz hiperparametre ayarı ve güçlü veri ön 
+işleme teknikleriyle optimize edilen LSTM modelinin Android zararlı yazılım tespitinde 
+yüksek başarım sağlayabildiğini ortaya koymuştur (Alhussen, 2024). Nasser ve arkadaşları, 
+DL-AMDet sisteminde derin öğrenme tabanlı zararlı yazılım tespitini birden fazla özellik 
+türüyle gerçekleştirmiş ve rekabetçi sonuçlar bildirmiştir (Nasser vd., 2024). 
+Chowdhury ve arkadaşları, Android zararlı yazılım tespitinde makine öğrenmesi 
+yaklaşımlarını kapsamlı biçimde derleyen bir inceleme çalışmasında, mevcut literatürün 
+ağırlıklı olarak tek özellik kategorisi ya da tek model mimarisine dayandığını ve çok modelli 
+füzyon mekanizmalarının sistematik biçimde araştırılmadığını vurgulamıştır (Chowdhury 
+vd., t.y.). Kharnotia ve Arora, benzer bir çalışmada, tek bir veri temsiliyle çalışan modellerin 
+genelleme kapasitesinin sınırlı kaldığını ve gerçek zamanlı analiz kapasitesine verilen 
+önemin yetersiz olduğunu tespit etmiştir (Kharnotia Sumeshand Arora, 2025). 
+2.7. Literatürdeki Boşluklar ve Çalışmanın Konumlanması 
+Yukarıda özetlenen çalışmalar incelendiğinde, alandaki araştırmaların belirgin 
+ilerlemeler kaydettiği görülmekle birlikte birkaç kritik boşluğun henüz yeterince ele 
+alınmadığı dikkat çekmektedir. Birincisi, görüntü tabanlı yaklaşımların büyük 
+çoğunluğunun görsel temsilleri tek başına kullandığı, metin dizisi (strings) gibi tamamlayıcı 
+statik özelliklerle entegre bir şekilde değerlendirilmediği görülmektedir. İkincisi, 
+Transformer tabanlı görsel modeller ve BERT-ailesi dil modelleri arasındaki kapsamlı 
+ablasyon karşılaştırmalarına rastlanmamaktadır. Üçüncüsü, özellik füzyonu stratejisinin 
+görüntü ve metin modalitelerini birleştirdiği kapsamlı bir ampirik değerlendirme literatürde 
+yer almamaktadır. 
+Bu çalışma, söz konusu boşlukları doğrudan hedef almaktadır. Hem görüntü hem de 
+metin modalitelerinde çok sayıda Transformer modeli eşdeğer koşullar altında 
+karşılaştırılmakta; ardından iki modaliteye özgü en başarılı modeller özellik füzyonu 
+mimarisiyle birleştirilmektedir. Bu yönüyle çalışma, tekil özellik ve tekil model bağımlılığı 
+sınırlılıklarını doğrudan hedef alan ve çok modelli derin öğrenmenin Android zararlı yazılım 
+tespitindeki potansiyelini ampirik olarak belgeleyen bütünleşik bir katkı sunmaktadır. 
+ 
+ 
+
+ 
+12 
+ 
+ÜÇÜNCÜ BÖLÜM 
+3. Veri Seti ve Veri Hazırlama 
+3.1. APK Toplama 
+Veri setinin oluşturulmasında AndroZoo deposu kullanılmıştır. Allix ve arkadaşları 
+tarafından akademik araştırmaya açık hâle getirilen AndroZoo, Google Play Store ve çeşitli 
+üçüncü taraf kaynaklar dahil olmak üzere farklı dağıtım kanallarından derlenen milyonlarca 
+Android uygulamasını barındırmaktadır ve her APK için VirusTotal tarama sonuçlarını 
+içermektedir (Izquierdo-Cortazar vd., 2016). Bu çalışmada zararlı yazılım olarak 
+etiketlenecek APK'lar için VirusTotal tarama sayısı 10 veya üzeri olan dosyalar seçilmiş; 
+zararsız (benign) örnekler için ise VirusTotal'da hiç tespit raporu bulunmayan, yani sıfır 
+tespitli APK'lar tercih edilmiştir. Böylece hem zararlı hem de zararsız sınıflar için etiket 
+güvenilirliği mümkün olan en yüksek düzeyde tutulmuştur. 
+3.2. Statik Analiz: AndroPyTool 
+Derlenen APK dosyaları, AndroPyTool çerçevesi kullanılarak statik analize tabi 
+tutulmuştur (Martín vd., 2019). AndroPyTool, Androguard, apktool ve FlowDroid gibi önde 
+gelen statik analiz araçlarını tek bir otomatik iş akışı altında birleştiren Python tabanlı bir 
+çerçevedir. Her APK için AndroidManifest.xml ayrıştırılarak izinler, niyetler ve aktiviteler 
+çıkartılmış; DEX bytecode ayrıştırılarak API çağrıları, opcode dizileri ve metin dizisi 
+(strings) özellikleri elde edilmiştir. Her uygulama için üretilen ham analiz çıktıları 
+yapılandırılmış JSON formatında saklanmıştır. 
+Metin dizisi verileri, ayrı bir klasör yapısında her APK için bir .txt dosyası olarak 
+tutulmuştur. Her satır \t\t formatında düzenlenerek (count \t string) tekrar sayısı ve ilgili 
+string ifadesini içermektedir. 
+3.3. Veri Setinin Yapısı ve İstatistikleri 
+Toplama ve ön filtreleme işlemlerinin ardından yaklaşık 20.000 APK dosyasından 
+oluşan ham veri seti elde edilmiştir. Statik analiz ve görüntüye dönüşüm aşamalarında 
+yaşanan bütünlük sorunları nedeniyle bu havuz bir ölçüde küçülmüş; görüntü modalitesi için 
+19.816, metin modalitesi için ise 19.832 geçerli örneğe ulaşılmıştır. Her iki veri setinde de 
+zararlı ve zararsız sınıflar arasında yaklaşık eşitlik sağlanmış; böylece sınıf dengesizliğine 
+bağlı sapmanın önüne geçilmiştir. 
+
+ 
+13 
+ 
+ 
+TABLO 1. Veri Seti Dağılımı 
+Modalite Zararsız (Benign) Zararlı (Malware) Toplam 
+Görüntü 9.998 9.818 19.816 
+Metin (Strings) 9.998 9.834 19.832 
+Füzyon (Her ikisi) 9.998 9.818 19.816 
+ 
+3.4. Görüntü Veri Seti Oluşturma 
+Görüntü modalitesine yönelik veri hazırlama süreci, bu çalışma kapsamında 
+geliştirilen Python tabanlı kod aracılığıyla yürütülmüştür. Bu araç, her APK dosyasındaki 
+classes.dex, varsa ek DEX dosyaları (classes2.dex, ..., classes8.dex) ve 
+AndroidManifest.xml içeriklerini sırayla bir bytearray içinde birleştirmektedir. Elde edilen 
+ham byte dizisi, her üç ardışık baytın bir pikselin kırmızı (R), yeşil (G) ve mavi (B) 
+kanallarını oluşturduğu biçimde 224×224×3 boyutlu bir RGB matrisine yeniden 
+şekillendirilmektedir. Byte dizisinin uzunluğu 224×224×3 = 150.528 bayttan kısaysa sıfır 
+dolgu (zero-padding) uygulanmakta; daha uzunsa ilk 150.528 bayt alınmaktadır. Son 
+aşamada bu matris PNG formatında kaydedilmektedir. 
+Dönüşüm işlemi, Python'un multiprocessing modülü aracılığıyla çok işlemli (multi-
+process) biçimde gerçekleştirilmiştir. İşçi sayısı, CPU çekirdeği sayısının bir eksiği olarak 
+dinamik biçimde belirlenmekte; bu sayede mevcut donanım kapasitesi etkin biçimde 
+kullanılmaktadır. Resume modu sayesinde daha önce dönüştürülmüş PNG dosyaları yeniden 
+işlenmemektedir; bu özellik, uzun süren toplu dönüşüm işlemlerinde kritik bir verimlilik 
+kazanımı sağlamaktadır. Etiket bilgisi, dosya adı ve sınıf (0: zararsız, 1: zararlı) sütunlarını 
+içeren labels.csv dosyasına yazılmaktadır. 
+ 
+
+ 
+14 
+ 
+DÖRDÜNCÜ BÖLÜM 
+4. Sistem Mimarisi ve Yöntemler 
+4.1. Derin Öğrenme Mimarileri 
+4.1.1. Vision Transformer (ViT) 
+Vision Transformer (ViT), Dosovitskiy ve arkadaşları tarafından önerilen ve 
+görüntüleri dikkat mekanizmasına dayalı Transformer bloklarıyla işleyen bir mimaridir 
+(Dosovitskiy vd., 2021). ViT, bir görüntüyü sabit boyutlu yama dizilerine (patches) bölerek 
+bunları doğrusal katmanla gömülü vektörlere dönüştürür ve konumsal bilgiyi gömülü 
+vektöre eklenerek standart bir Transformer enkodörüne besler. Bu yaklaşım, evrişimsel 
+önyargı varsayımı olmaksızın büyük veri kümelerinde son derece güçlü özellik öğrenimi 
+gerçekleştirmektedir. ViT-B/16, 16×16 piksel boyutunda yamaları işleyen temel (base) 
+ölçekli ViT varyantıdır. 
+4.1.2. Swin Transformer 
+Swin Transformer (Ze Liu vd., 2021), farklı ölçeklerde yerel pencerelerde dikkat 
+hesaplayan ve pencereleri aşamalı kaydırma mekanizmasıyla bağlayan hiyerarşik bir 
+Transformer mimarisidir. Bu yapı, evrişimli ağların çok ölçekli özellik avantajlarını 
+Transformer'ın uzun menzilli bağımlılık modelleme gücüyle birleştirmektedir. Swin-Tiny 
+(Swin-T), parametre açısından verimli küçük ölçekli varyantıdır ve bu çalışmada 
+karşılaştırmalı bir model olarak kullanılmıştır. 
+4.1.3. DeiT 
+Data-efficient Image Transformers (DeiT), Touvron ve arkadaşları tarafından 
+geliştirilen ve ViT'i görece daha küçük veri kümelerinde etkili biçimde eğitmek amacıyla 
+bilgi damıtma (knowledge distillation) kullanan bir Transformer mimarisidir. DeiT-B, 86 
+milyon parametreyle görüntü sınıflandırmada rekabetçi sonuçlar elde etmektedir (Touvron 
+vd., 2021). 
+4.1.4. BEiT 
+BEiT (BERT Pre-Training of Image Transformers), Bao ve arkadaşları tarafından 
+önerilen ve görüntüyü görsel tokenlar olarak temsil eden maskeli görüntü modelleme 
+yöntemiyle ön eğitim uygulayan bir mimaridir (Bao vd., 2022). NLP'deki maskeli dil 
+modelleme yaklaşımından esinlenen BEiT, görüntü yamalarını gizleyerek karşılık gelen 
+
+ 
+15 
+ 
+görsel tokenlerin tahmin edilmesini öğrenmekte ve böylece güçlü görsel temsiller elde 
+etmektedir. 
+4.1.5. ConvNeXt 
+ConvNeXt, Liu ve arkadaşları tarafından modern Transformer tasarım ilkeleriyle 
+standart CNN'i yeniden yorumlayarak elde edilen saf evrişimsel bir modeldir (Zhuang Liu 
+vd., 2022). ConvNeXt-Tiny (ConvNeXt-T), 27,8 milyon parametre ile görece hafif bir 
+yapıya sahip olup bu çalışmada düşük parametre bütçesiyle yüksek doğruluk ilişkisinin 
+araştırılmasında kullanılmıştır. 
+4.1.6. BERT ve Türevleri 
+BERT (Bidirectional Encoder Representations from Transformers), Devlin ve 
+arkadaşları tarafından önerilen ve çift yönlü Transformer enkodörü tabanlı ön eğitimli bir dil 
+modelidir (Devlin vd., t.y.). BERT, maskeli dil modelleme ve bir sonraki cümle tahmini 
+görevleriyle büyük ölçekli metin korpusları üzerinde ön eğitim görmekte; ardından ince ayar 
+(fine-tuning) ile çeşitli alt görevlere uyarlanmaktadır. 
+RoBERTa, BERT'i daha büyük mini-batch boyutları, daha geniş veri kümeleri ve 
+dinamik maskeleme stratejisiyle yeniden eğitimle elde edilen optimize bir varyantıdır (Y. 
+Liu vd., 2019). DistilBERT, BERT'ten bilgi damıtma yöntemiyle üretilen, %40 daha küçük 
+ve %60 daha hızlı ama görev performansının %97'sini koruyan hafif bir modeldir (Sanh vd., 
+2020). ALBERT, parametre paylaşımı ve faktörize gömü matrisleri aracılığıyla model 
+kapasitesini önemli ölçüde azaltan etkili bir mimariye sahiptir (Lan vd., 2020). 
+4.2. Genel Sistem Mimarisi 
+Önerilen sistem; veri hazırlama, görüntü tabanlı sınıflandırma, metin tabanlı 
+sınıflandırma ve çok modelli füzyon olmak üzere dört ana katmandan oluşmaktadır. Veri 
+hazırlama katmanında ham APK dosyaları iki paralel boru hattına beslenmektedir: ilk boru 
+hattı görüntü dönüşümünü, ikinci boru hattı ise metin ön işlemesini kapsamaktadır. Görüntü 
+sınıflandırma katmanında, ön eğitimli Transformer modelleri ince ayarla (fine-tuning) 
+zararlı/zararsız ikili sınıflandırması için uyarlanmaktadır. Metin sınıflandırma katmanında, 
+BERT-ailesi modelleri string içeriklerini dizi sınıflandırma görevi çerçevesinde 
+işlemektedir. Füzyon katmanında ise geç füzyon ve özellik füzyonu stratejileri ayrı ayrı 
+uygulanarak karşılaştırılmaktadır. 
+
+ 
+16 
+ 
+ 
+ŞEKİL 1. Genel Sistem Mimarisi 
+4.3. Görüntü Tabanlı Alt Sistem 
+Geliştirilen bilgisayarlı görü tabanlı uyarlamalı konveyör sisteminin laboratuvar 
+ortamından endüstriyel uygulama sahasına geçişteki kararlılığını, dinamik tepki sürelerini 
+ve farklı üretim senaryolarındaki otonom adaptasyon yeteneğini ölçmek amacıyla kapsamlı 
+"Gerçek Senaryo Testleri" gerçekleştirilmiştir. Bu testler, sistemin anlık parametre 
+değişikliklerine ve çevresel gürültülere karşı direncini doğrulamak adına üç farklı 
+operasyonel senaryo altında yürütülmüştür. 
+4.4. Metin Tabanlı Alt Sistem 
+Metin eğitim boru hattında, HuggingFace'in AutoTokenizer ve 
+AutoModelForSequenceClassification bileşenleri kullanılmıştır. Her metin örneği 
+
+
+ 
+17 
+ 
+maksimum 512 token sınırı ile tokenize edilmekte; 512 tokenden kısa örnekler maksimum 
+uzunluğa kadar dolgulenmekte (padding), uzun örnekler ise kırpılmaktadır (truncation). Bu 
+512 tokenlik pencere sınırı, BERT-ailesi modellerinin standart giriş uzunluğunu temsil 
+etmekte ve her APK'nın string içeriğinin yaklaşık 10.000 karakteriyle yakından 
+örtüşmektedir. 
+Veri seti %70 eğitim, %15 doğrulama ve %15 test olacak şekilde katmanlı biçimde 
+bölünmüştür (Train=13.233, Val=2.836, Test=2.836). Eğitimde AdamW optimize edici ve 
+doğrusal ısınma çizelgesi (linear warmup schedule) kullanılmıştır. İki Tesla T4 GPU 
+üzerinde DataParallel dağıtık eğitim gerçekleştirilmiştir. 
+4.5. Çok Modelli Füzyon Mimarisi  
+Füzyon aşamasında dört farklı strateji araştırılmıştır: (1) Yalnızca Görüntü (Image-
+Only), ablasyon referansı olarak kullanılmıştır; (2) Yalnızca Metin (Text-Only), ablasyon 
+referansı olarak kullanılmıştır; (3) Geç Füzyon (Late Fusion), bağımsız olarak eğitilmiş 
+görüntü (ViT-B/16) ve metin (BERT) modellerinin test zamanı olasılık çıktılarının 
+ortalaması alınarak birleştirilmektedir; (4) Özellik Füzyonu (Feature Fusion), her iki 
+modaliteye özgü önceden eğitilmiş sırt kemeri (backbone) modellerinin [CLS] token gömülü 
+vektörleri birleştirilerek ortak bir füzyon kafasına (fusion head) beslenmektedir. 
+Özellik füzyon mimarisinde görüntü sırt kemeri olarak ViT-B/16 (768 boyutlu [CLS] 
+tokeni) ve metin sırt kemeri olarak BERT-base (768 boyutlu [CLS] tokeni) kullanılmaktadır. 
+İki 768 boyutlu vektörün birleştirilmesiyle 1.536 boyutlu birleşik bir gömmü elde 
+edilmektedir. Bu gömmü, FUSION_DIM=512 boyutunda bir gizli katman, %30 dropout, 
+GELU aktivasyonu ve ardından 2 sınıflı çıktı katmanından oluşan tam bağlantılı bir kafaya 
+verilmektedir. Füzyon modeli, 10⁻⁵ öğrenme hızıyla 10 epoch boyunca uçtan uca (end-to-
+end) ince ayar uygulanarak eğitilmiştir. 
+
+ 
+18 
+ 
+ 
+ŞEKİL 2. Füzyon Mimarisi 
+4.6. Değerlendirme Metrikleri 
+ Sistemin başarımı doğruluk (accuracy), kesinlik (precision), duyarlılık (recall), F1 
+skoru ve ROC-AUC metrikleri ile ölçülmüştür. Bu metriklerin matematiksel tanımları 
+aşağıdaki gibidir: 
+Doğruluk (Accuracy) = (TP + TN) / (TP + TN + FP + FN) 
+Kesinlik (Precision) = TP / (TP + FP) 
+Duyarlılık (Recall) = TP / (TP + FN) 
+F1 Skoru = 2 × (Precision × Recall) / (Precision + Recall) 
+
+
+ 
+19 
+ 
+ROC-AUC, modelin farklı sınıflandırma eşikleri boyunca gösterdiği ayırt edicilik 
+gücünü ölçen ve 0,5 (rastgele tahmin) ile 1,0 (mükemmel sınıflandırma) arasında değer alan 
+bir metriktir. Zararlı yazılım tespitinin asimetrik maliyet yapısı göz önünde 
+bulundurulduğunda —yanlış negatif (zararlı yazılımın atlanması), yanlış pozitiften çok daha 
+ciddi sonuçlar doğurur— F1 skoru ve duyarlılık metrikleri özellikle önem kazanmaktadır. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+20 
+ 
+BEŞİNCİ BÖLÜM 
+5. Deneyler ve Sonuçlar 
+5.1. Deney Ortamı 
+Tüm deneyler, Kaggle'ın GPU destekli bulut ortamında gerçekleştirilmiştir. Görüntü 
+modalitesi deneyleri tek bir Tesla T4 GPU (15,6 GB VRAM) üzerinde; metin modalitesi 
+deneyleri ise iki adet Tesla T4 GPU üzerinde DataParallel yapılandırmasıyla yürütülmüştür. 
+Füzyon deneyleri de iki Tesla T4 GPU üzerinde gerçekleştirilmiştir. Yazılım ortamı olarak 
+PyTorch tabanlı eğitim çerçevesi ve HuggingFace Transformers kütüphanesi kullanılmıştır. 
+Tüm deneylerde rastgelelik kontrolü için SEED=42 değeri belirlenmiş; bu sayede deneylerin 
+tekrarlanabilirliği güvence altına alınmıştır. 
+5.2. Görüntü Modalitesi Ablasyon Çalışması 
+Görüntü dalında beş farklı Transformer mimarisi karşılaştırmalı olarak 
+değerlendirilmiştir. Tüm modeller aynı veri seti bölümlemesi ve eğitim konfigürasyonuyla 
+eğitilmiştir. Tablo 2'de test kümesi üzerinde elde edilen sonuçlar sunulmaktadır. 
+ 
+TABLO 2. Görüntü Modalitesi Ablasyon Çalışması Test Kümesi Sonuçları 
+Model Doğruluk Kesinlik Duyarlılık F1 Skoru ROC-AUC Params 
+(M) 
+ViT-B/16  0,9329 0,9540 0,9084 0,9306 0,9690 85,8 
+BEiT-B 0,9289 0,9367 0,9185 0,9275 0,9573 85,8 
+Swin-T 0,9238 0,9227 0,9236 0,9232 0,9555 27,5 
+DeiT-B 0,9233 0,9158 0,9308 0,9232 0,9601 85,8 
+ConvNeXt-T 0,9208 0,9171 0,9236 0,9203 0,9643 27,8 
+ 
+Tabloda sunulan sonuçlar, tüm modellerin eşdeğer koşullar altında 15 epoch için 
+eğitilmesiyle elde edilmiştir. ViT-B/16 modeli %93,29 doğruluk, %93,06 F1 skoru ve 
+0,9690 ROC-AUC ile görüntü dalının en başarılı modeli olmuştur. Dikkat çekici biçimde 
+ConvNeXt-T, yalnızca 27,8 milyon parametreyle 0,9643 ROC-AUC değerine ulaşmış; bu 
+durum, saf evrişimsel mimarilerin bile görsel bytecode temsillerinde güçlü ayırt edici 
+özellikler öğrenebildiğini göstermektedir. Kesinlik metriği açısından en yüksek değeri ViT-
+B/16 (0,9540) elde etmiştir; bu sonuç, modelin yanlış pozitif oranını en aza indirme 
+konusundaki üstünlüğünü ortaya koymaktadır. 
+
+ 
+21 
+ 
+5.3. Metin Modalitesi Ablasyon Çalışması 
+Metin dalında BERT-ailesi dört model değerlendirilmiştir. Tablo 3'te test kümesi 
+üzerinde elde edilen sonuçlar verilmektedir. 
+ 
+TABLO 3. Metin Modalitesi Ablasyon Çalışması Test Kümesi Sonuçları 
+Model Doğruluk Kesinlik Duyarlılık F1 Skoru ROC-AUC Params 
+(M) 
+RoBERTa 0,9640 0,9586 0,9657 0,9621 0,9933 124,6 
+DistilBERT 0,9577 0,9560 0,9545 0,9553 0,9901 67,0 
+BERT 0,9577 0,9594 0,9508 0,9551 0,9925 109,5 
+ALBERT 0,9549 0,9557 0,9486 0,9521 0,9892 11,7 
+ 
+Metin dalındaki tüm modeller, görüntü dalındaki muadillerini kayda değer biçimde 
+geride bırakmıştır. Bu durum, metin dizisi (strings) özelliklerinin zararlı yazılım 
+sınıflandırması için görüntü temsillerine kıyasla daha güçlü anlamsal ipuçları barındırdığına 
+işaret etmektedir. RoBERTa, %96,40 doğruluk, %96,21 F1 skoru ve 0,9933 ROC-AUC ile 
+metin dalının en başarılı modeli olmuştur. ALBERT, yalnızca 11,7 milyon parametreyle 
+0,9892 AUC değerine ulaşmış; bu sonuç, parametre verimliliği açısından dikkat çekici bir 
+tablo ortaya koymaktadır. DistilBERT'in BERT'e oldukça yakın bir performans sergilemesi 
+—%95,77'ye karşı %95,77 doğruluk— bilgi damıtmanın bu görevde son derece etkili 
+çalıştığını ve hesaplama maliyeti dikkate alındığında DistilBERT'in pratik uygulamalar için 
+cazip bir seçenek olduğunu göstermektedir. 
+5.4. Çok Modelli Füzyon Stratejileri Karşılaştırması 
+Füzyon aşamasında dört farklı strateji karşılaştırılmıştır. Tablo 4'te sunulan sonuçlar, 
+füzyon yöntemi seçiminin nihai sınıflandırma başarımına etkisini ayrıntılı biçimde ortaya 
+koymaktadır. 
+TABLO 4. Füzyon Stratejileri Karşılaştırması (ViT-B/16 + BERT) 
+Strateji Doğruluk Kesinlik Duyarlılık F1 Skoru ROC-AUC Params 
+(M) 
+Özellik Füzyonu 0,9712 0,9734 0,9684 0,9709 0,9905 196,7 
+Geç Füzyon 0,9642 0,9615 0,9664 0,9639 0,9897 195,9 
+Yalnızca Metin 0,9632 0,9652 0,9603 0,9627 0,9819 109,5 
+Yalnızca Görüntü 0,9223 0,9124 0,9328 0,9225 0,9647 86,4 
+
+ 
+22 
+ 
+Özellik Füzyonu stratejisi, %97,12 doğruluk, %97,09 F1 skoru ve 0,9905 AUC ile tüm 
+stratejiler arasında en yüksek değerlere ulaşmıştır. Geç Füzyon (%96,39 F1), Yalnızca Metin 
+(%96,27 F1) ve Yalnızca Görüntü (%92,25 F1) stratejileri sıralamasıyla izlemektedir. 
+Özellik Füzyonu'nun Geç Füzyon'a kıyasla daha iyi sonuç vermesi, modalite 
+düzeyinde erken entegrasyonun modelin daha zengin ve ayrıştırıcı ortak temsiller 
+öğrenmesini mümkün kıldığına işaret etmektedir. Görüntü ve metin temsillerinin karar 
+düzeyinde birleştirildiği Geç Füzyon'a kıyasla, iki modaliteye özgü sırt kemeri çıktılarının 
+gömülü vektör düzeyinde birleştirildiği Özellik Füzyonu, iki veri kaynağının tamamlayıcı 
+bilgisinden daha etkin biçimde yararlanmaktadır. Tüm füzyon stratejilerinin Yalnızca 
+Görüntü yaklaşımını belirgin biçimde geride bırakması ise metin modalitesinin sisteme 
+önemli miktarda ek bilgi kattığını doğrulamaktadır. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+23 
+ 
+ALTINCI BÖLÜM 
+6. Tartışma 
+6.1. Bulguların Yorumu 
+Deney sonuçları, bu çalışmanın üç temel bulgusunu ortaya koymaktadır. Birincisi, 
+metin dizisi (strings) özellikleri üzerinde çalışan BERT-ailesi modelleri, görüntü tabanlı 
+Transformer modellerini tüm metriklerde belirgin biçimde geride bırakmıştır. RoBERTa'nın 
+%96,21 F1 skoru ile ViT-B/16'nın %93,06 F1 skorunu aşmasının temel nedeni; zararlı 
+yazılımların metin dizileri içinde doğrudan işlevsel ipuçları barındırmasıyla açıklanabilir. 
+Örneğin, banka uygulama URL'leri, şüpheli servis adları ya da şifreleme kütüphane 
+referansları gibi dizeler, bir zararlı yazılımın amacını görüntü piksel değerlerine kıyasla çok 
+daha açık biçimde yansıtmaktadır. Görüntü temsilinde ise zararlı yazılım örüntüleri 
+gürültülü bir piksel uzayına gömüldüğünden semantik ipuçları daha zayıf kalmaktadır. 
+İkincisi, Özellik Füzyonu stratejisinin Geç Füzyon'u ve tek modalite yaklaşımlarını 
+geride bırakması, iki modalitedeki tamamlayıcı bilginin paylaşılan bir gömülü uzayda 
+harmanlanmasının etkili bir zararlı yazılım temsili ürettiğini ortaya koymaktadır. Görüntü 
+modalitesinin, string gizleme ya da çalışma zamanı yükleme gibi tekniklerle metin temsilini 
+bozan kaçınma girişimlerine daha dayanıklı olabileceği öngörülmektedir; zira görüntü 
+temsili doğrudan bytecode yapısını yansıtmaktadır. Dolayısıyla iki modalite, zararlı yazılım 
+analizinde birbirini tamamlayan sinyaller sunmaktadır. 
+Üçüncüsü, görüntü dalındaki ConvNeXt modelinin 27,8 milyon gibi görece küçük bir 
+parametre sayısıyla 0,9643 AUC elde etmesi, saf evrişimsel mimarilerin bytecode 
+görüntülerindeki yapısal örüntüleri verimli biçimde öğrenebildiğini göstermektedir. Benzer 
+şekilde DistilBERT'in BERT ile neredeyse eşit F1 skoru elde etmesi, parametre verimliliği 
+ile doğruluk arasında olumlu bir dengenin kurulabildiğini kanıtlamaktadır; bu bulgu, kaynak 
+kısıtlı gerçek zamanlı uygulamalar açısından önemli bir pratik anlam taşımaktadır. 
+6.2. Sınırlılıklar 
+Bu çalışmada birkaç önemli sınırlılık bulunmaktadır. Birincisi, veri seti yalnızca 2 
+MB'ın altındaki APK dosyalarını kapsamaktadır; bu durum, büyük boyutlu APK'lara 
+genellenebilirliği kısıtlamaktadır. İkincisi, değerlendirme salt statik analiz özellikleri 
+üzerinden gerçekleştirilmiştir; dinamik analiz özelliklerinin eklenmesi sistem başarımını 
+daha da artırabilir. Üçüncüsü, görüntü temsilinin basit sıralı birleştirme (concatenation) 
+
+ 
+24 
+ 
+yaklaşımıyla oluşturulması, DEX bytecode'unun tüm yapısal karmaşıklığını 
+yansıtmayabilir; kontrol akış grafikleri (CFG) veya fonksiyon çağrı grafikleri gibi daha 
+gelişmiş temsil yöntemleri çok daha zengin örüntüler sunabilir. Dördüncüsü, obfuskasyon 
+tekniklerine özellikle karşı dayanıklılık testi, zaman kısıtları nedeniyle bu çalışmada 
+gerçekleştirilememiştir. 
+6.3. Gelecek Çalışmalar 
+Bu çalışmanın bulguları, birkaç umut verici gelecek araştırma yönüne işaret 
+etmektedir. Birincisi, izinler ve API çağrıları gibi ek statik özellik kategorilerinin füzyon 
+mimarisine dahil edilmesi, daha kapsamlı bir çok modelli sistem oluşturacaktır. İkincisi, 
+obfuskalı zararlı yazılımlar üzerinde gerçekleştirilecek dayanıklılık testleri, çok modelli 
+yaklaşımın teorik olarak öngörülen avantajını ampirik olarak doğrulayacaktır. Üçüncüsü, 
+model budama (pruning) ve sayısal hassasiyet düşürme (quantization) tekniklerinin 
+uygulanması, sistemi gerçek zamanlı mobil güvenlik senaryolarına daha uygun hâle 
+getirecektir. Dördüncüsü, Grad-CAM ve SHAP gibi Açıklanabilir YZ (XAI) yöntemlerinin 
+entegrasyonu, modelin hangi görüntü bölgeleri ve metin ifadelerine dayandığını açık 
+biçimde görselleştirerek güvenlik analistleri için eyleme geçirilebilir içgörüler üretecektir. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+25 
+ 
+SONUÇ VE ÖNERİLER 
+Bu çalışmada, Android APK dosyalarından elde edilen görüntü ve metin 
+modalitelerini bütünleştiren çok modelli bir derin öğrenme tabanlı zararlı yazılım tespit 
+sistemi tasarlanmış, uygulanmış ve kapsamlı ablasyon deneyleriyle değerlendirilmiştir. 
+Çalışma boyunca elde edilen temel bulgular ve sonuçlar şu şekilde özetlenebilir. 
+Görüntü dalında gerçekleştirilen ablasyon çalışması, ViT-B/16 modelinin %93,29 
+doğruluk, %93,06 F1 skoru ve 0,9690 AUC ile en başarılı görsel sınıflandırıcı olduğunu 
+ortaya koymuştur. Metin dalında ise RoBERTa, %96,40 doğruluk, %96,21 F1 skoru ve 
+0,9933 AUC ile görüntü dalındaki tüm modelleri belirgin biçimde geride bırakmış; metin 
+dizisi özelliklerinin zararlı yazılım tespiti için son derece bilgilendirici anlamsal ipuçları 
+barındırdığını kanıtlamıştır. Füzyon aşamasında, ViT-B/16 ve BERT sırt kemirlerini 
+birleştiren Özellik Füzyonu stratejisi %97,12 doğruluk, %97,09 F1 skoru ve 0,9905 AUC ile 
+tüm stratejiler arasında en yüksek değerlere ulaşmış; hem Geç Füzyon'u hem de tek 
+modaliteli yaklaşımları geride bırakmıştır. 
+Bu sonuçlar, birkaç önemli çıkarıma zemin hazırlamaktadır. Farklı veri 
+modalitelerinin birleştirilmesi, tek modaliteye kıyasla anlamlı bir başarım artışı sağlamakta; 
+bu bulgu, çok modelli mimari tasarımın Android zararlı yazılım tespitindeki potansiyelini 
+açıkça doğrulamaktadır. Özellik düzeyinde füzyonun karar düzeyinde füzyona (Geç Füzyon) 
+kıyasla daha iyi sonuçlar üretmesi, iki modalitedeki tamamlayıcı bilginin erken entegrasyon 
+sayesinde daha etkin biçimde kullanılabildiğine işaret etmektedir. Metin dizisi özelliklerinin 
+görüntü temsillerine kıyasla sergilediği üstün sınıflandırma gücü, zararlı yazılım analizinde 
+anlamsal string içeriğinin sahip olduğu zengin bilgi değerini gözler önüne sermektedir. 
+Önerilen sistem, tek statik özellik kategorisine bağlı mevcut çalışmaların ötesine 
+geçerek iki farklı veri modalitesini verimli biçimde bütünleştirmektedir. Elde edilen 
+bulgular, gelecekte izinler ve API çağrıları gibi ek modalitelerin entegrasyonunun sistemi 
+daha da güçlendirebileceğine ve obfuskasyona karşı dayanıklılık çalışmalarının performans 
+garantisi sunmaya katkı sağlayacağına işaret etmektedir. Açıklanabilir YZ yöntemlerinin 
+dahil edilmesi, gelecekte sistemin güvenlik uzmanları tarafından daha şeffaf ve güvenilir 
+biçimde kullanılmasının önünü açacaktır. 
+ 
+
+ 
+26 
+ 
+Kaynakça 
+Alhussen, A. 2024. "Advanced Android Malware Detection through Deep Learning 
+Optimization". Engineering, Technology and Applied Science Research, 14(3), 14552-
+14557. 
+Alzaylaee, M. K., Yerima, S. Y., Sezer, S. 2020. "DL-Droid: Deep learning based android 
+malware detection using real devices". Computers and Security, 89. 
+Arp, D., Spreitzenbarth, M., Hübner, M., Gascon, H., Rieck, K. 2014. "DREBIN: Effective 
+and Explainable Detection of Android Malware in Your Pocket". Geliş tarihi gönderen 
+http://dx.doi.org/doi-info-to-be-provided-later 
+Arshad, S., Shah, M. A., Wahid, A., Mehmood, A., Song, H., Yu, H. 2018. "SAMADroid: 
+A Novel 3-Level Hybrid Malware Detection Model for Android Operating System". 
+IEEE Access, 6, 4321-4339. 
+Atacak, İ., Kılıç, K., Doğru, İ. A. 2022. "Android malware detection using hybrid ANFIS 
+architecture with low computational cost convolutional layers". PeerJ Computer 
+Science, 8, e1092. 
+Bao, H., Dong, L., Piao, S., Wei, F. 2022. "BEiT: BERT Pre-Training of Image 
+Transformers". Geliş tarihi gönderen http://arxiv.org/abs/2106.08254 
+Chowdhury, N.-U.-R., Haque, A., Soliman, H., Hossen, M. S., Fatima, T., Ahmed, I. t.y. 
+"Android Malware Detection using Machine learning: A Review". 
+Devlin, J., Chang, M.-W., Lee, K., Google, K. T., Language, A. I. t.y. "BERT: Pre-training 
+of Deep Bidirectional Transformers for Language Understanding". Geliş tarihi 
+gönderen https://github.com/tensorflow/tensor2tensor 
+Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., … 
+Houlsby, N. 2021. "An Image is Worth 16x16 Words: Transformers for Image 
+Recognition at Scale". Geliş tarihi gönderen http://arxiv.org/abs/2010.11929 
+Feng, P., Ma, J., Sun, C., Xu, X., Ma, Y. 2018. "A novel dynamic android malware detection 
+system with ensemble learning". IEEE Access, 6, 30996-31011. 
+Gómez, A., Muñoz, A. 2023. "Deep Learning-Based Attack Detection and Classification in 
+Android Devices". Electronics (Switzerland), 12(15). 
+
+ 
+27 
+ 
+Hammood, L., Doğru, İ. A., Kılıç, K. 2023. "Machine Learning-Based Adaptive Genetic 
+Algorithm for Android Malware Detection in Auto-Driving Vehicles". Applied 
+Sciences (Switzerland), 13(9). 
+Izquierdo-Cortazar, D., Kurth, L., Gonzalez-Barahona, J. M., Dueñas, S., Sekitoleko, N. 
+2016. "Characterization of the Xen project code review process: an experience report". 
+Içinde Proceedings of the 13th International Conference on Mining Software 
+Repositories (ss. 386-390). New York, NY, USA: Association for Computing 
+Machinery. 
+Kharnotia Sumesh and Arora, B. 2025. "Android Malware Detection Using Learning 
+Techniques: A Review". Içinde P. K. and T. S. and E. G. Gonçalves Paulo J. Sequeira 
+and Singh (Ed.), Proceedings of Fifth International Conference on Computing, 
+Communications, and Cyber-Security (ss. 271-283). Singapore: Springer Nature 
+Singapore. 
+Kılıç, K., Atacak, İ., Doğru, İ. A. 2025. "FABLDroid: Malware detection based on hybrid 
+analysis with factor analysis and broad learning methods for android applications". 
+Engineering Science and Technology, an International Journal, 62. 
+Lan, Z., Chen, M., Goodman, S., Gimpel, K., Sharma, P., Soricut, R. 2020. "ALBERT: A 
+Lite BERT for Self-supervised Learning of Language Representations". Geliş tarihi 
+gönderen http://arxiv.org/abs/1909.11942 
+Liu, K., Xu, S., Xu, G., Zhang, M., Sun, D., Liu, H. 2020. "A Review of Android Malware 
+Detection Approaches Based on Machine Learning". IEEE Access, 8, 124579-124607. 
+Liu, Y., Ott, M., Goyal, N., Du, J., Joshi, M., Chen, D., … Stoyanov, V. 2019. "RoBERTa: 
+A Robustly Optimized BERT Pretraining Approach". Geliş tarihi gönderen 
+http://arxiv.org/abs/1907.11692 
+Liu, Ze, Lin, Y., Cao, Y., Hu, H., Wei, Y., Zhang, Z., … Guo, B. 2021. "Swin Transformer: 
+Hierarchical Vision Transformer using Shifted Windows". Içinde 2021 IEEE/CVF 
+International Conference on Computer Vision (ICCV) (ss. 9992-10002). 
+Liu, Zhuang, Mao, H., Wu, C.-Y., Feichtenhofer, C., Darrell, T., Xie, S. 2022. "A ConvNet 
+for the 2020s". Içinde 2022 IEEE/CVF Conference on Computer Vision and Pattern 
+Recognition (CVPR) (ss. 11966-11976). 
+
+ 
+28 
+ 
+Manzil, H. H. R., Manohar Naik, S. 2023. "Android malware category detection using a 
+novel feature vector-based machine learning model". Cybersecurity, 6(1). 
+Mariconti, E., Onwuzurike, L., Andriotis, P., De Cristofaro, E., Ross, G., Stringhini, G. 2017. 
+"MaMaDroid: Detecting Android Malware by Building Markov Chains of Behavioral 
+Models". Geliş tarihi gönderen http://arxiv.org/abs/1612.04433 
+Martín, A., Lara-Cabrera, R., Camacho, D. 2019. "Android malware detection through 
+hybrid features fusion and ensemble classifiers: The AndroPyTool framework and the 
+OmniDroid dataset". Information Fusion, 52, 128-142. 
+Nasser, A. R., Hasan, A. M., Humaidi, A. J. 2024. "DL-AMDet: Deep learning-based 
+malware detector for android". Intelligent Systems with Applications, 21. 
+Sanh, V., Debut, L., Chaumond, J., Wolf, T. 2020. "DistilBERT, a distilled version of BERT: 
+smaller, faster, cheaper and lighter". Geliş tarihi gönderen 
+http://arxiv.org/abs/1910.01108 
+Sezer, O., Doğru, İ. A., Kılıç, K. 2025. "Deep Learning Approaches on Image 
+Representations of Android Malware: A Review". Artificial Intelligence Studies, 8(2), 
+170-176. 
+Sezer, O., Doğru, İ. A., KILIÇ, K., Atacak, İ. 2025. "Android malware detection with image-
+based features using transfer learning methods". Journal of Computer & Electrical and 
+Electronics Engineering Sciences, 3(1), 8-13. 
+Touvron, H., Cord, M., Douze, M., Massa, F., Sablayrolles, A., Jégou, H. 2021. "Training 
+data-efficient image transformers & distillation through attention". Geliş tarihi 
+gönderen http://arxiv.org/abs/2012.12877 
+Zhu, Hui-juan, Gu, W., Wang, L., Xu, Z., Sheng, V. S. 2023. "Android malware detection 
+based on multi-head squeeze-and-excitation residual network". Expert Systems with 
+Applications, 212, 118705. 
+Zhu, Huijuan, Li, Y., Li, R., Li, J., You, Z., Song, H. 2021. "SEDMDroid: An Enhanced 
+Stacking Ensemble Framework for Android Malware Detection". IEEE Transactions 
+on Network Science and Engineering, 8(2), 984-994. 
+  
+ 
+
+ 
+29 
+ 
+ÖZGEÇMİŞ 
+ 
+ 
+Adı Soyadı : Furkan KESKİN 
+Yabancı Dil : İngilizce 
+Doğum Yeri ve Yılı : Samsun/2000 
+E-Posta : keskin134@gmail.com 
+ 
+ 
+Eğitim ve Mesleki Geçmişi: 
+ Devam Ediyor, Samsun Üniversitesi, Lisansüstü Eğitim Enstitüsü, Tezli 
+Yüksek Lisans (Bütünleşik), Yazılım Mühendisliği Anabilim Dalı  
+ 2026, Samsun Üniversitesi, Bilgisayar ve Bilişim Bilimleri Fakültesi, Yazılım 
+Mühendisliği Bölümü, Yazılım Mühendisliği Anabilim Dalı 
+ 2026, Full-Stack Geliştirici, TÜBİTAK BİLGEM YTE, Yazılım Geliştirme 
+ 2025, Stajyer Araştırmacı, TÜBİTAK, 2247-C Stajyer Araştırmacı 
+ 2025, Backend & DevOps Geliştirici, eistatistik, Yazılım Geliştirme 
+ 
+ 
+ 

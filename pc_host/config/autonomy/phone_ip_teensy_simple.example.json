@@ -1,0 +1,166 @@
+{
+  "_mode_note": "SIMPLE MOD (2026-06-09): J2 ve J3 tork yetersizligi nedeniyle kapali. Sadece J1 (yatay), J4 (dikey) ve S1 (kafa egimi tepsi telafisi) aktif. Yaklasma/uzaklasma takibi kapali; kullanici ekrana yaklasinca/uzaklasinca robot tepki vermez, sadece yuz pozisyonunu (yatay+dikey) takip eder ve tepsiyi kafa egimine paralel tutar.",
+  "camera": {
+    "source": "http://10.182.87.69:8080/video",
+    "url": "",
+    "backend": "ffmpeg",
+    "width": 640,
+    "height": 480,
+    "buffer_size": 1,
+    "reconnect_after_failed_reads": 120
+  },
+  "detector": {
+    "min_detection_confidence": 0.6,
+    "model_selection": 0
+  },
+  "tracking": {
+    "target_x": 0.5,
+    "target_y": 0.5,
+    "target_face_height_ratio": 0.28,
+    "min_score": 0.6,
+    "center_ema_alpha": 0.35,
+    "size_ema_alpha": 0.25,
+    "roll_ema_alpha": 0.25,
+    "x_deadband": 0.02,
+    "y_deadband": 0.02,
+    "size_deadband": 0.012,
+    "roll_deadband_deg": 1.5,
+    "roll_normalize_deg": 18.0,
+    "lost_hold_ms": 1500,
+    "lost_timeout_ms": 5000,
+    "selection_distance_penalty": 0.35,
+    "command_scale": 0.15
+  },
+  "logging": {
+    "jsonl_path": "pc_host/autonomy/logs/phone_ip_face_tracking_simple.jsonl",
+    "print_hz": 5.0
+  },
+  "teensy": {
+    "_comment_1": "SIMPLE MOD: J2/J3 step_deg=0 ve distance_tracking_enabled=false. Kontrol algoritmasi mesafe intent hesabini atlar, J2/J3'e hicbir hareket gonderilmez.",
+    "enabled": true,
+    "port": "",
+    "baudrate": 115200,
+    "autodetect": true,
+    "mode": "pan_tilt_reach",
+    "startup_current_mA": [
+      1200,
+      1350,
+      1500,
+      1400
+    ],
+    "send_hz": 10.0,
+    "intent_deadband": 0.06,
+    "j1_step_deg": 0.35,
+    "j2_step_deg": 0.0,
+    "j3_step_deg": 0.0,
+    "j4_step_deg": 0.35,
+    "_distance_off_note": "j2_step_deg ve j3_step_deg sifir oldugu icin J2/J3 hareket etmez. Ayrica distance_tracking_enabled=false ile mesafe intent hesabi tamamen atlanir.",
+    "j1_sign": 1.0,
+    "j2_sign": 1.0,
+    "j3_sign": -1.0,
+    "j4_sign": 1.0,
+    "_j4_sign_note": "2026-06-09: -1 -> +1 cevrildi. Onceki -1'de yuz yukaridayken J4 yuzu daha yukari kacirip ortalamiyordu (kullanici 'asagi gidiyor yukari gitmiyor' sikayeti). +1 ile yuz yukaridayken J4 asagi inip ortalar.",
+    "joint_limits_deg": [
+      [
+        -80,
+        80
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -60,
+        60
+      ]
+    ],
+    "_limits_note": "J2 ve J3 limitleri [0, 0] -- sifirdan disari cikamaz. J1 [-80, 80] yatay, J4 [-60, 60] dikey takip aralığı.",
+    "distance_tracking_enabled": false,
+    "wrist_leveling": {
+      "enabled": false,
+      "_comment": "J2/J3 hareket etmedigi icin wrist leveling kapali."
+    },
+    "head_roll_to_s1": {
+      "enabled": true,
+      "idx": 1,
+      "neutral_deg": 90,
+      "range_deg": 18,
+      "sign": 1.0,
+      "smooth_alpha": 0.25,
+      "send_period_s": 0.18,
+      "resend_period_s": 1.0,
+      "max_step_deg": 2.5,
+      "min_deg": 75,
+      "max_deg": 105,
+      "_comment": "SIMPLE MODUN ANA OZELLIGI: Kullanici kafasini sağa/sola egınce tepsi de ayni yone yavasca doner. Kafa egmesi 15 derece -> tepsi yaklasik 15 derece doner. sign=-1 yapilirsa yon ters cevrilir."
+    },
+    "skip_workspace_safety": true,
+    "skip_encoder_watchdog": true,
+    "stall_detection": {
+      "enabled": true,
+      "min_command_delta_deg": 0.1,
+      "max_actual_delta_deg": 0.03,
+      "stall_count_threshold": 5,
+      "cooldown_base_s": 2.0,
+      "cooldown_increment_s": 0.5,
+      "cooldown_max_s": 8.0
+    },
+    "servo_enabled": [
+      true,
+      false
+    ],
+    "servo_limits_deg": [
+      [
+        75,
+        105
+      ],
+      [
+        80,
+        100
+      ]
+    ],
+    "initial_targets_deg": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "speed_deg_s": 4.0,
+    "accel_deg_s2": 8.0,
+    "shutdown": "hold",
+    "auto_warmup": {
+      "enabled": false,
+      "pose_deg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_deg_s": 2.0,
+      "accel_deg_s2": 4.0,
+      "wait_timeout_s": 15.0,
+      "tolerance_deg": 1.5,
+      "_comment": "2026-06-09: KAPATILDI. Onceki J4=-45 warmup kamerayi fazla asagi egip kullanicinin yuzunu kare disina cikariyor, robot LOST oluyordu. Artik warmup yok; robot bulundugu pozdan takibe baslar. Kullanici kolu elle yuzunu gorecek kabaca konuma getirir, sonra J1+J4 ince ayar yapar."
+    },
+    "auto_park_on_close": {
+      "enabled": true,
+      "pose_deg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_deg_s": 3.0,
+      "accel_deg_s2": 6.0,
+      "wait_timeout_s": 10.0,
+      "_comment": "DURDUR'a basildiginda robot dik pozisyona geri doner."
+    },
+    "sequential": {
+      "enabled": false
+    }
+  }
+}

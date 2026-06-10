@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RobotKOL Kontrol Paneli</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">RobotKOL</span>
+        <h1>Kontrol Paneli</h1>
+      </div>
+      <div class="status-strip">
+        <div class="status-card" id="teensyCard">
+          <span>Teensy</span>
+          <strong id="teensyStatus">BAGLI DEGIL</strong>
+        </div>
+        <div class="status-card" id="cameraCard">
+          <span>Kamera</span>
+          <strong id="cameraStatus">BEKLIYOR</strong>
+        </div>
+        <div class="status-card" id="autoCard">
+          <span>Otonom</span>
+          <strong id="autonomyStatus">DURDU</strong>
+        </div>
+        <div class="status-card" id="safetyCard">
+          <span>Guvenlik</span>
+          <strong id="safetyStatus">KONTROL</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel connect-panel">
+        <div class="panel-head">
+          <h2>1. Teensy Baglantisi</h2>
+          <span id="telemetryAge">telemetri yok</span>
+        </div>
+        <label class="field">
+          <span>COM port</span>
+          <select id="portSelect"></select>
+        </label>
+        <div class="button-row">
+          <button id="connectBtn" class="button primary" type="button">Baglan</button>
+          <button id="disconnectBtn" class="button secondary" type="button">Kes</button>
+          <button id="refreshPorts" class="button secondary" type="button">Yenile</button>
+        </div>
+        <p class="hint">
+          Otonom baslayinca panel COM portu otomatik birakir; kontrolu
+          face_tracking_demo.py alir.
+        </p>
+      </section>
+
+      <section class="panel camera-panel">
+        <div class="panel-head">
+          <h2>2. Telefon Kamerasi</h2>
+          <span id="cameraProbe">test edilmedi</span>
+        </div>
+        <label class="field">
+          <span>IP kamera video URL</span>
+          <input id="cameraUrl" type="url" spellcheck="false" placeholder="http://192.168.1.64:8080/video" />
+        </label>
+        <div class="button-row">
+          <button id="saveCameraBtn" class="button primary" type="button">Kaydet ve Dene</button>
+          <button id="testCameraBtn" class="button secondary" type="button">Sadece Dene</button>
+          <button id="reloadCameraBtn" class="button secondary" type="button">Goruntuyu Yenile</button>
+        </div>
+        <div class="camera-frame">
+          <div class="camera-overlay" id="cameraOverlay">kamera bekleniyor</div>
+          <img id="phoneStream" alt="Telefon kamera goruntusu" />
+        </div>
+        <p class="hint">
+          Telefon ve PC ayni agda olmali. Hotspot kullanacaksan en pratik yol:
+          telefonu hotspot yap, PC o agdan baglansin, IP Webcam URL'sini buraya yaz.
+        </p>
+      </section>
+
+      <section class="panel action-panel">
+        <div class="panel-head">
+          <h2>3. Otonom Kontrol</h2>
+          <span id="runMode">hazirlik</span>
+        </div>
+        <div class="main-actions">
+          <button id="autoStartBtn" class="button start" type="button">OTONOM BASLAT</button>
+          <button id="autoStopBtn" class="button stop" type="button">DURDUR</button>
+        </div>
+        <div class="main-actions">
+          <button id="autoHomeBtn" class="button park" type="button">GUVENLI PARK</button>
+          <button id="estopBtn" class="button estop" type="button">E-STOP</button>
+        </div>
+        <div class="preflight">
+          <div><span id="pfCamera" class="dot"></span>Kamera URL ve goruntu</div>
+          <div><span id="pfTeensy" class="dot"></span>Teensy COM port</div>
+          <div><span id="pfSafety" class="dot warn"></span>Dusuk hiz + S2 kapali</div>
+        </div>
+        <p class="danger-note">
+          E-STOP robotu durdurur ve motor enable kapatir. Normal durdurma ve
+          baglanti kesme motorlari hold modunda birakir.
+        </p>
+      </section>
+
+      <section class="panel live-panel">
+        <div class="panel-head">
+          <h2>Canli Durum</h2>
+          <span id="motionState">izlenmiyor</span>
+        </div>
+        <div class="metrics">
+          <div><span>Yuz durumu</span><strong id="faceState">--</strong></div>
+          <div><span>Komut</span><strong id="commandSent">--</strong></div>
+          <div><span>Yaw</span><strong id="yawIntent">--</strong></div>
+          <div><span>Mesafe</span><strong id="distIntent">--</strong></div>
+          <div><span>Yuz orani</span><strong id="faceRatio">--</strong></div>
+          <div><span>J2/J3 hedef</span><strong id="reachTargets">--</strong></div>
+          <div><span>Kafa egimi</span><strong id="headRoll">--</strong></div>
+          <div><span>S1 servo</span><strong id="s1Servo">--</strong></div>
+          <div><span>S1 gonderim</span><strong id="s1Sent">--</strong></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Eksen</th>
+              <th>Konum</th>
+              <th>Hedef</th>
+            </tr>
+          </thead>
+          <tbody id="jointRows"></tbody>
+        </table>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-head">
+          <h2>Log</h2>
+          <span id="lastError"></span>
+        </div>
+        <pre id="autoLog"></pre>
+      </section>
+
+      <section class="panel events-panel">
+        <div class="panel-head">
+          <h2>Olaylar</h2>
+          <span id="eventCount">0</span>
+        </div>
+        <div id="events" class="events"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RobotKOL 2D Kroki</title>
+    <link rel="stylesheet" href="./src/drawing2d.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="sheet-head">
+        <div>
+          <h1>RobotKOL 2D Olcu Krokisi</h1>
+          <p>Dik poz referansi. Global koordinatlar ve baglanti olculeri cm birimindedir.</p>
+        </div>
+        <nav>
+          <a href="./index.html">3D simulasyon</a>
+        </nav>
+      </header>
+
+      <section class="views">
+        <article class="view-card view-card-wide">
+          <h2>Ana kroki: yan gorunus Y-Z</h2>
+          <svg id="side-view" viewBox="0 0 1120 740" role="img" aria-label="Y Z yan gorunus"></svg>
+        </article>
+
+        <article class="view-card">
+          <h2>Ust gorunus X-Y detay</h2>
+          <svg id="top-view" viewBox="0 0 760 620" role="img" aria-label="X Y ust gorunus"></svg>
+        </article>
+
+        <article class="view-card info-card">
+          <h2>Okuma notu</h2>
+          <p>Bu sayfa parca estetik modeli degil, olcu kontrol krokisidir. Numarali daireler eksen veya horn referans merkezidir.</p>
+          <p>Yan gorunuste X saklidir; ust gorunuste Z saklidir. Ayni X-Y noktasina dusen J1, J2 ve J4 ust gorunuste birlikte yazilir.</p>
+          <p>Ust gorunus, platformun alt-sol bolgesini buyuten detay penceresidir. Platformun tam boyutu yine 50 x 50 cm kabul edilir.</p>
+          <p>Yesil tepsi: X genislik 19.5 cm, Y derinlik 10 cm, Z kalinlik 2.5 cm. Olculen on uc orta hatti X8 Y16 Z79 olarak girildi.</p>
+        </article>
+      </section>
+
+      <section class="tables">
+        <article class="table-card">
+          <h2>Global motor ve servo konumlari</h2>
+          <table id="point-table">
+            <thead>
+              <tr>
+                <th>Nokta</th>
+                <th>Ad</th>
+                <th>X cm</th>
+                <th>Y cm</th>
+                <th>Z cm</th>
+                <th>Not</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </article>
+
+        <article class="table-card">
+          <h2>Vektor olculeri</h2>
+          <table id="vector-table">
+            <thead>
+              <tr>
+                <th>Baglanti</th>
+                <th>dX</th>
+                <th>dY</th>
+                <th>dZ</th>
+                <th>Uzunluk</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./src/drawing2d.js"></script>
+  </body>
+</html>

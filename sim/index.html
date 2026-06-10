@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RobotKOL 3D Simulasyon</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="scene-wrap" aria-label="RobotKOL 3D simulasyon sahnesi">
+        <canvas id="sim-canvas"></canvas>
+        <div id="hud">
+          <div class="hud-title">RobotKOL 3D Simulasyon</div>
+          <div id="pose-readout"></div>
+        </div>
+      </section>
+
+      <aside id="controls" aria-label="Simulasyon kontrolleri">
+        <div class="panel-head">
+          <h1>RobotKOL</h1>
+          <p>Foto referansli dik poz ve eksen yonleri</p>
+          <a class="panel-link" href="./drawing.html">2D kroki</a>
+        </div>
+
+        <div class="control-row">
+          <label for="j1">J1 yaw</label>
+          <output id="j1-out">0 deg</output>
+          <input id="j1" type="range" min="-80" max="80" step="1" value="0" />
+        </div>
+        <div class="control-row">
+          <label for="j2">J2 pitch</label>
+          <output id="j2-out">0 deg</output>
+          <input id="j2" type="range" min="-60" max="45" step="1" value="0" />
+        </div>
+        <div class="control-row">
+          <label for="j3">J3 pitch</label>
+          <output id="j3-out">0 deg</output>
+          <input id="j3" type="range" min="-90" max="15" step="1" value="0" />
+        </div>
+        <div class="control-row">
+          <label for="j4">J4 pitch</label>
+          <output id="j4-out">0 deg</output>
+          <input id="j4" type="range" min="-45" max="60" step="1" value="0" />
+        </div>
+
+        <div class="section-label">Uc servo grubu</div>
+        <div class="control-row">
+          <label for="s1">Servo yaw +Z</label>
+          <output id="s1-out">0 deg</output>
+          <input id="s1" type="range" min="-15" max="15" step="1" value="0" />
+        </div>
+        <div class="control-row">
+          <label for="s2">Servo roll +Y</label>
+          <output id="s2-out">0 deg</output>
+          <input id="s2" type="range" min="-60" max="60" step="1" value="0" />
+        </div>
+
+        <div class="buttons">
+          <button id="reset">Dik poz</button>
+          <button id="left">J1 sol</button>
+          <button id="right">J1 sag</button>
+        </div>
+
+        <label class="toggle">
+          <input id="show-axes" type="checkbox" checked />
+          <span>Eklem eksenleri</span>
+        </label>
+
+        <label class="toggle">
+          <input id="show-measurements" type="checkbox" checked />
+          <span>Olcu cizgileri</span>
+        </label>
+
+        <div class="section-label">Global konumlar (cm)</div>
+        <div id="global-position-list" class="measurement-list"></div>
+
+        <div class="section-label">Alinan olculer</div>
+        <div id="measurement-list" class="measurement-list"></div>
+
+        <div class="section-label">Referans noktalar</div>
+        <dl class="readout">
+          <div><dt>Platform</dt><dd>500 x 500 mm</dd></div>
+          <div><dt>J1</dt><dd>x80 y80 z100</dd></div>
+          <div><dt>J2</dt><dd>x80 y80 z150</dd></div>
+          <div><dt>J3</dt><dd>x80 y125 z330</dd></div>
+          <div><dt>J4</dt><dd>x80 y80 z510</dd></div>
+          <div><dt>Telefon yuzeyi</dt><dd id="normal-readout">+Z</dd></div>
+        </dl>
+      </aside>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

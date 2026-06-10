@@ -1,0 +1,31 @@
+{
+  "camera": {
+    "index": 0,
+    "width": 640,
+    "height": 480
+  },
+  "detector": {
+    "min_detection_confidence": 0.6,
+    "model_selection": 0
+  },
+  "tracking": {
+    "target_x": 0.5,
+    "target_y": 0.42,
+    "target_face_height_ratio": 0.28,
+    "min_score": 0.6,
+    "center_ema_alpha": 0.35,
+    "size_ema_alpha": 0.25,
+    "x_deadband": 0.03,
+    "y_deadband": 0.03,
+    "size_deadband": 0.035,
+    "lost_hold_ms": 1500,
+    "lost_timeout_ms": 5000,
+    "selection_distance_penalty": 0.35,
+    "command_scale": 0.25
+  },
+  "logging": {
+    "jsonl_path": "pc_host/autonomy/logs/face_tracking.jsonl",
+    "print_hz": 5.0
+  }
+}
+

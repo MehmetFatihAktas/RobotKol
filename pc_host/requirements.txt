@@ -1,0 +1,16 @@
+# RobotKOL PC host bagimliliklari (Windows + Linux uyumlu)
+#
+# Otonom yuz takibi + dashboard + manuel kontrol icin gereken paketler.
+# Not: evdev sadece Linux'ta calisir ve dashboard'da kullanilmaz; manual_xbox
+# bridge'in Linux versiyonu icin gereklidir. Windows'ta pygame kullanilir.
+
+# Otonom yuz takibi (mediapipe + opencv)
+mediapipe>=0.10.14
+opencv-python>=4.9.0
+numpy>=1.26
+
+# Teensy USB-Serial haberlesme
+pyserial>=3.5
+
+# Manuel Xbox kontrol (Windows)
+pygame>=2.6.0

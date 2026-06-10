@@ -1,0 +1,67 @@
+{
+  "serial_port": "",
+  "baudrate": 115200,
+  "tick_hz": 20.0,
+  "deadzone": 0.22,
+  "axis_response_power": 1.8,
+  "trigger_deadzone": 0.25,
+  "encoder_disabled_on_start": true,
+  "startup_current_mA": [1200, 1350, 1500, 1400],
+  "joint_max_speed_deg_s": [5.0, 4.0, 1.5, 5.0],
+  "joint_limits_deg": [
+    [-180.0, 180.0],
+    [-60.0, 45.0],
+    [-45.0, 15.0],
+    [-110.0, 110.0]
+  ],
+  "joint_limit_override": {
+    "enabled_on_start": false,
+    "joint_limits_deg": [
+      [-180.0, 180.0],
+      [-180.0, 180.0],
+      [-180.0, 180.0],
+      [-110.0, 110.0]
+    ]
+  },
+  "servo_step_deg_s": {
+    "wrist": 0.0,
+    "gripper": 25.0
+  },
+  "servo_enabled": {
+    "wrist": false,
+    "gripper": true
+  },
+  "servo_limits_deg": {
+    "wrist": [80.0, 100.0],
+    "gripper": [75.0, 105.0]
+  },
+  "command_speed_deg_s": 4.0,
+  "command_accel_deg_s2": 6.0,
+  "j3_command_speed_deg_s": 2.0,
+  "j3_command_accel_deg_s2": 3.0,
+  "invert_axes": {
+    "j1": false,
+    "j2": true,
+    "j3": true,
+    "j4": false
+  },
+  "mapping": {
+    "axes": {
+      "j1": 0,
+      "j2": 1,
+      "j4": 2,
+      "j3": 3,
+      "lt": 4,
+      "rt": 5
+    },
+    "buttons": {
+      "deadman_a": 0,
+      "stop_b": 1,
+      "wrist_lb": 4,
+      "wrist_rb": 5,
+      "limit_override_back": 6,
+      "home_start": 7
+    }
+  },
+  "print_telemetry_hz": 2.0
+}

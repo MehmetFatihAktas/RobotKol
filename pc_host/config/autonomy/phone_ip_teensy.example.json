@@ -1,0 +1,288 @@
+{
+  "camera": {
+    "source": "http://192.168.1.156:8080/video",
+    "url": "",
+    "backend": "ffmpeg",
+    "width": 640,
+    "height": 480,
+    "buffer_size": 1,
+    "reconnect_after_failed_reads": 120
+  },
+  "detector": {
+    "min_detection_confidence": 0.6,
+    "model_selection": 0
+  },
+  "tracking": {
+    "target_x": 0.5,
+    "target_y": 0.5,
+    "target_face_height_ratio": 0.28,
+    "min_score": 0.6,
+    "center_ema_alpha": 0.35,
+    "size_ema_alpha": 0.25,
+    "roll_ema_alpha": 0.25,
+    "x_deadband": 0.02,
+    "y_deadband": 0.02,
+    "size_deadband": 0.012,
+    "roll_deadband_deg": 1.5,
+    "roll_normalize_deg": 18.0,
+    "lost_hold_ms": 1500,
+    "lost_timeout_ms": 5000,
+    "selection_distance_penalty": 0.35,
+    "command_scale": 0.15
+  },
+  "logging": {
+    "jsonl_path": "pc_host/autonomy/logs/phone_ip_face_tracking.jsonl",
+    "print_hz": 5.0
+  },
+  "teensy": {
+    "_comment_1": "Modes: 'yaw_only' (only J1 from yaw_intent) or 'follow_xy_size' (J1+J2+J3 driven by yaw/vertical/distance intents).",
+    "_comment_2": "OTONOM pan_tilt_reach modu (2026-06-08 aksam). Encoder boot-once homing aktif (gercek baslangic pozu biliniyor). J2 sadece arkaya gidebilir [-75,0] cunku kullaniciya dogru egilince yuk basamiyor. J3 kullanici yonune -150 dereceye kadar gider (yaklasma). J4 yuz vertical takibi.",
+    "enabled": true,
+    "port": "",
+    "baudrate": 115200,
+    "autodetect": true,
+    "mode": "pan_tilt_reach",
+    "startup_current_mA": [
+      1200,
+      1350,
+      1500,
+      1400
+    ],
+    "send_hz": 10.0,
+    "intent_deadband": 0.06,
+    "j1_step_deg": 0.35,
+    "j2_step_deg": 0.5,
+    "j3_step_deg": 0.6,
+    "j4_step_deg": 0.35,
+    "_sign_note": "Gercek robot yon testi: J2 + kullaniciya, J3 - kullaniciya. J2 limiti [-75,0] oldugu icin otonom warmup J2=-35 ile baslar; distance_intent pozitifken j2_sign=+1 J2'yi 0'a dogru toplar, j3_sign=-1 J3'u kullanici yonune buker.",
+    "j1_sign": 1.0,
+    "j2_sign": 1.0,
+    "j3_sign": -1.0,
+    "j4_sign": -1.0,
+    "joint_limits_deg": [
+      [
+        -80,
+        80
+      ],
+      [
+        -75,
+        0
+      ],
+      [
+        -45,
+        0
+      ],
+      [
+        -60,
+        60
+      ]
+    ],
+    "_j3_limit_note": "J3 dirsek tork zayif, 150 derecede dayanmaz. Conservative aralik -45,0. J3'un buyuk acida calismasi gerekirse wrist_leveling J4 telafiyle yardim eder.",
+    "wrist_leveling": {
+      "enabled": true,
+      "j3_compensation": 1.0,
+      "j2_compensation": 0.5,
+      "_comment": "J3 her 1 derece bukulurse J4 -1 derece telafi yapar (tepsi yatay kalir). J2 yarisi orani. Yuz takibi sirasinda vertical_intent kaynakli J4 hareketin USTUNE eklenir."
+    },
+    "head_roll_to_s1": {
+      "enabled": true,
+      "idx": 1,
+      "neutral_deg": 90,
+      "range_deg": 18,
+      "sign": 1.0,
+      "smooth_alpha": 0.25,
+      "send_period_s": 0.18,
+      "resend_period_s": 1.0,
+      "max_step_deg": 2.5,
+      "min_deg": 75,
+      "max_deg": 105,
+      "_comment": "Kullanici kafasini egdiginde S1 servo tepsiyi paralel doner. idx=1 firmware'de pin 14'tur. roll_intent (-1..+1) -> neutral +/- range_deg (yani 72-108, firmware clamp 75-105). 15 derece kafa egmesi tipik olarak 15 derece tray donmesi yapar. sign=-1 yapilirsa yon ters cevrilir (kafa saga egilince tray sola doner)."
+    },
+    "skip_workspace_safety": true,
+    "_skip_safety_note": "pan_tilt_reach modunda J2+J3 koordineli ve genis acida hareket eder, FK workspace check kolay false-positive verir. Sunum sonrasi tekrar acilacak.",
+    "skip_encoder_watchdog": true,
+    "_skip_watchdog_note": "Firmware boot-once moduyla encoder_disabled=true, telemetri enc_deg cache'lenmis sabit deger. Watchdog joint_step_deg ile enc_deg karsilastirir, robot hareket edince fark buyur ve sahte fault tetikler. Boot-once homing zaten gercek pozisyonu kullaniyor, watchdog'a gerek yok.",
+    "stall_detection": {
+      "enabled": true,
+      "min_command_delta_deg": 0.1,
+      "max_actual_delta_deg": 0.03,
+      "stall_count_threshold": 5,
+      "cooldown_base_s": 2.0,
+      "cooldown_increment_s": 0.5,
+      "cooldown_max_s": 8.0
+    },
+    "servo_enabled": [
+      true,
+      false
+    ],
+    "servo_limits_deg": [
+      [
+        75,
+        105
+      ],
+      [
+        80,
+        100
+      ]
+    ],
+    "_servo_limits_note": "PWM command range. S1 enabled. S2 disabled because the tray servo is suspected faulty; firmware also ignores S2 commands.",
+    "initial_targets_deg": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "speed_deg_s": 4.0,
+    "accel_deg_s2": 8.0,
+    "shutdown": "hold",
+    "auto_warmup": {
+      "enabled": true,
+      "pose_deg": [
+        0,
+        -35,
+        -20,
+        -50
+      ],
+      "speed_deg_s": 2.0,
+      "accel_deg_s2": 4.0,
+      "wait_timeout_s": 20.0,
+      "tolerance_deg": 1.5,
+      "_comment": "OTONOM BASLAT'a basildiginda robot once bu poza YAVASCA gecer (~5-10 sn), SONRA yuz takibi baslar. Ayar: J1=0 one bakar, J2=-35 omuz hafif one yaslanir, J3=-20 dirsek hafif egilir, J4=-50 bilek asagi yuze bakar. Eger kamera senin yuzunu DUSUK gormeye baslarsa J4'u daha negatif yap (-55, -60). Eger YUKARI gormeye baslarsa J4'u daha az negatif yap (-40, -45). speed_deg_s 2.0 cok yavas hareket, guvenli; istersen 3.0'a cikar."
+    },
+    "auto_park_on_close": {
+      "enabled": true,
+      "pose_deg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "speed_deg_s": 3.0,
+      "accel_deg_s2": 6.0,
+      "wait_timeout_s": 12.0,
+      "_comment": "DURDUR'a basildiginda robot once bu poza geri doner, sonra motor enable kapatilir. Default [0,0,0,0] yani dik park pozisyonu (firmware'deki PARK_DEG ile uyumlu)."
+    },
+    "sequential": {
+      "enabled": false,
+      "j2_lean_threshold": -5.0,
+      "j3_return_threshold": -3.0,
+      "j2_faz2_slow": 0.5,
+      "_comment": "KAPALI (2026-06-09): linear -> J2 ve J3 ayni anda hareket eder. Sequential J2 baslangic limit disindayken takiliyor."
+    }
+  },
+  "arm_geometry": {
+    "_source": "13_mekanik_olcu_FINAL.md (2026-06-04) — physically measured zero pose.",
+    "_zero_pose_camera_mm": [
+      150,
+      140,
+      780
+    ],
+    "_zero_pose_camera_facing": [
+      0,
+      0,
+      1
+    ],
+    "_note": "Vector-link model: every joint has its own 3D link offset to the next joint. This is what `kinematics.ArmGeometry.from_dict(arm_geometry)` consumes when the planned 'reach' mode is wired. The `follow_xy_size` proportional mode does NOT read this block.",
+    "base_position_mm": [
+      80,
+      80,
+      100
+    ],
+    "joints": [
+      {
+        "name": "J1",
+        "axis_local": [
+          0,
+          0,
+          1
+        ],
+        "link_to_next_mm": [
+          -40,
+          0,
+          60
+        ],
+        "kind": "yaw_pos_z"
+      },
+      {
+        "name": "J2",
+        "axis_local": [
+          -1,
+          0,
+          0
+        ],
+        "link_to_next_mm": [
+          40,
+          0,
+          180
+        ],
+        "kind": "pitch_neg_x"
+      },
+      {
+        "name": "J3",
+        "axis_local": [
+          1,
+          0,
+          0
+        ],
+        "link_to_next_mm": [
+          -40,
+          0,
+          180
+        ],
+        "kind": "pitch_pos_x"
+      },
+      {
+        "name": "J4",
+        "axis_local": [
+          -1,
+          0,
+          0
+        ],
+        "link_to_next_mm": [
+          30,
+          -20,
+          140
+        ],
+        "kind": "pitch_neg_x"
+      },
+      {
+        "name": "S1",
+        "axis_local": [
+          0,
+          0,
+          1
+        ],
+        "link_to_next_mm": [
+          15,
+          0,
+          60
+        ],
+        "kind": "yaw_pos_z"
+      },
+      {
+        "name": "S2",
+        "axis_local": [
+          0,
+          1,
+          0
+        ],
+        "link_to_next_mm": [
+          -15,
+          80,
+          60
+        ],
+        "kind": "roll_pos_y"
+      }
+    ],
+    "tray_to_camera_mm": [
+      80,
+      0,
+      0
+    ],
+    "camera_facing_local": [
+      0,
+      0,
+      1
+    ]
+  }
+}
